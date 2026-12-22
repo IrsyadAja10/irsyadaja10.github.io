@@ -1,0 +1,207 @@
+.panel {
+  position: fixed;
+  z-index: 60;
+  right: 20px;
+  bottom: 20px;
+  width: 392px;
+  max-height: min(780px, 100dvh - 84px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--page);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.panel[hidden] {
+  display: none;
+}
+
+/* His portrait stands on a line here too. */
+.panel-top {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  height: 104px;
+  flex: none;
+  padding-inline: 14px 6px;
+  border-bottom: var(--bar) solid var(--edge);
+  background: var(--sky);
+}
+.panel-top h2 {
+  flex: 1;
+  padding-bottom: 14px;
+  font-size: 2.25rem;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.panel-top h2:focus-visible {
+  outline: none;
+}
+.head {
+  display: block;
+  width: 96px;
+  height: 92px;
+  overflow: hidden;
+}
+.head .rig {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.panel-close {
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.panel-log {
+  flex: 1 1 auto;
+  min-height: 96px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px 16px 6px;
+}
+.panel-log:focus-visible {
+  outline-offset: -4px;
+}
+.panel-entry + .panel-entry {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.panel-asked {
+  font: 600 1.375rem/1.2 var(--serif);
+  margin-bottom: 4px;
+}
+.panel-log ul {
+  margin-top: 6px;
+}
+.panel-log li {
+  padding-block: 4px;
+  overflow-wrap: anywhere;
+}
+.panel-log a {
+  font-weight: 600;
+}
+
+.panel-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: none;
+  padding: 10px 16px 4px;
+}
+/* The answer scrolls under this line. */
+.busy .panel-picks {
+  border-top: 1px solid var(--rule);
+}
+.panel-picks button {
+  min-height: 36px;
+  padding: 4px 11px 5px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: none;
+  font-weight: 600;
+  text-align: left;
+}
+.panel-picks button:hover {
+  background: var(--marker);
+}
+
+.panel-form {
+  flex: none;
+  padding: 10px 16px 0;
+}
+.panel-form label {
+  display: block;
+  font-weight: 600;
+}
+.panel-form div {
+  display: flex;
+  margin-top: 4px;
+}
+.panel-form input {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  border: 2px solid var(--ink);
+  border-right: 0;
+  border-radius: 3px 0 0 3px;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+}
+.panel-form input:focus-visible {
+  outline-offset: -5px;
+  outline-width: 2px;
+}
+.panel-form .button {
+  border-radius: 0 3px 3px 0;
+}
+.panel-form .button:hover {
+  background: var(--page);
+  color: var(--ink);
+}
+
+.panel-note,
+.panel-tools {
+  flex: none;
+  padding: 8px 16px 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--soft);
+}
+.panel-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  padding-block: 2px 8px;
+}
+.panel-tools button {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+/* On short screens the answer needs the room more than the suggestions do. */
+@media (max-height: 780px) {
+  .busy .panel-picks button:nth-child(n + 2) {
+    display: none;
+  }
+}
+@media (max-width: 719px) {
+  .panel {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 92dvh;
+    border-width: 2px 0 0;
+    border-radius: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+@media (max-height: 560px) {
+  .panel {
+    top: 8px;
+    bottom: 8px;
+    max-height: none;
+    overflow-y: auto;
+  }
+  .panel-log {
+    flex: none;
+  }
+}

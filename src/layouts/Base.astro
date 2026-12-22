@@ -1,0 +1,290 @@
+---
+import '../styles/global.css';
+import caslon from '../assets/fonts/caslon.woff2?url';
+import hanken from '../assets/fonts/hanken.woff2?url';
+import { contact, education, languages, profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = profile.description } = Astro.props;
+const pageTitle = title ? `${title}, by ${profile.name}` : profile.pageTitle;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/social.png', Astro.site);
+const isHome = Astro.url.pathname === '/';
+
+const nav = [
+  ['Work', '/#work'],
+  ['Skills', '/#skills'],
+  ['Experience', '/#experience'],
+  ['Contact', '/#contact'],
+] as const;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  description: profile.description,
+  url: new URL('/', Astro.site).href,
+  sameAs: [contact.github.url, contact.linkedin.url],
+  affiliation: { '@type': 'CollegeOrUniversity', name: education[0].where },
+  knowsLanguage: languages.map((l) => l.lang),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={caslon} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={hanken} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#a6c6ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#23325f" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name} ${profile.headline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {isHome && <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />}
+    <script is:inline>
+      // Runs before the first paint, so the saved theme never flashes.
+      (function (root) {
+        root.classList.add('js');
+        try {
+          var theme = localStorage.getItem('theme');
+          if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+        } catch (e) {}
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class:list={{ home: isHome }}>
+      <div class="bar in">
+        <p class="corner">
+          <a class="who" href="/">{profile.name.replace("'", '’')}</a>
+          {isHome && <span class="dateline">{profile.dateline}</span>}
+        </p>
+        <nav aria-label="Main">
+          <ul>
+            {
+              nav.map(([label, href]) => (
+                <li>
+                  <a href={href}>{label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <div class="tools">
+          <button class="ask needs-js" type="button" data-ask>Ask me</button>
+          <span class="dock needs-js" data-dock></span>
+          <button class="theme needs-js" type="button" data-theme-toggle aria-label="Switch to dark theme">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer>
+      <div class="in">
+        <p class="front" data-solid>
+          Built with Astro. The portrait and the character are SVG, drawn for this site. There are no trackers and no
+          cookies.
+          <button class="needs-js" type="button" data-character-restore hidden>Bring the character back</button>
+        </p>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>
+
+<style>
+  header {
+    position: relative;
+    z-index: 20;
+    background: var(--sky);
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 14px;
+    padding-block: 6px;
+  }
+  .corner {
+    position: relative;
+    white-space: nowrap;
+  }
+  .who {
+    display: inline-block;
+    padding-block: 9px;
+    font: 600 1.5rem/1.1 var(--serif);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .dateline {
+    display: none;
+  }
+  nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  nav ul {
+    display: flex;
+    justify-content: space-between;
+    max-width: 19rem;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  nav a:hover,
+  .who:hover {
+    background: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: -10px;
+  }
+  .ask {
+    min-height: 40px;
+    margin-right: 4px;
+    padding: 0 13px;
+    white-space: nowrap;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    background: transparent;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .ask:hover {
+    background: var(--ink);
+    color: var(--on-ink);
+  }
+  .dock {
+    display: contents;
+  }
+  .theme {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  /* On the cover of a phone the name stands right below, so the links take its place. */
+  @media (max-width: 719px) {
+    .home .corner,
+    .home .ask {
+      display: none;
+    }
+    .home nav {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+  /* The narrowest phones need room for the small head beside the links. */
+  @media (max-width: 379px) {
+    .bar {
+      column-gap: 6px;
+    }
+    nav a {
+      font-size: 0.9375rem;
+    }
+  }
+  @media (min-width: 720px) {
+    header {
+      position: sticky;
+      top: 0;
+    }
+    .bar {
+      grid-template-columns: 1fr auto auto;
+      column-gap: clamp(20px, 2.6vw, 36px);
+      height: 72px;
+      padding-block: 0;
+    }
+    nav {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    nav ul {
+      max-width: none;
+      gap: clamp(18px, 2.4vw, 30px);
+    }
+    /* Until the cover has scrolled away, its big name makes this one superfluous. */
+    .home .who {
+      visibility: hidden;
+    }
+    .home .dateline {
+      display: block;
+      position: absolute;
+      inset: 0;
+      align-content: center;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+    .home.past .who {
+      visibility: visible;
+    }
+    .home.past .dateline {
+      visibility: hidden;
+    }
+  }
+
+  main:focus {
+    outline: none;
+  }
+  footer {
+    padding-block: 26px 34px;
+  }
+  footer p {
+    max-width: 64ch;
+    font-size: var(--size-label);
+    color: var(--soft);
+  }
+  footer button {
+    display: inline;
+    margin-left: 0.4em;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.24em;
+  }
+  footer button[hidden] {
+    display: none;
+  }
+</style>

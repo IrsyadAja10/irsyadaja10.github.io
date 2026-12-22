@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" description="This page does not exist.">
+  <section class="band sky" aria-labelledby="title">
+    <div class="in">
+      <h1 id="title" class="name front" data-solid>Nothing here</h1>
+      <p class="line front" data-solid>The address may be old, or have a typo in it.</p>
+      <p class="links front clear" data-solid>
+        <a href="/">Start page</a>
+        <a href="/#work">Projects</a>
+        <a href="/#contact">Contact</a>
+      </p>
+    </div>
+    <div data-ledge></div>
+  </section>
+</Base>
+
+<style>
+  .line {
+    margin-top: clamp(24px, 2.6vw, 38px);
+  }
+  .links {
+    margin-top: 14px;
+  }
+</style>

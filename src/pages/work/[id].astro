@@ -1,0 +1,337 @@
+---
+import { Image } from 'astro:assets';
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Exchange from '../../components/Exchange.astro';
+import Keyboard from '../../components/Keyboard.astro';
+import KeyTimeline from '../../components/KeyTimeline.astro';
+import Shot from '../../components/Shot.astro';
+import docoHome from '../../assets/doco-home.jpg';
+import docoHomePhone from '../../assets/doco-home-phone.jpg';
+import scanEdges from '../../assets/doco-scan-edges.jpg';
+import scanResult from '../../assets/doco-scan-result.jpg';
+import reader from '../../assets/frenmot-reader.png';
+import readerPhone from '../../assets/frenmot-reader-phone.png';
+import verbs from '../../assets/frenmot-verbs.png';
+import verbsPhone from '../../assets/frenmot-verbs-phone.png';
+import { studies, type ProjectWithStudy } from '../../data/projects';
+
+export const getStaticPaths = (() =>
+  studies.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, next: studies[(i + 1) % studies.length] },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  project: ProjectWithStudy;
+  next: ProjectWithStudy;
+}
+const { project: p, next } = Astro.props;
+const { problem, built, decisions, limits } = p.study;
+---
+
+<Base title={p.name} description={`${p.line} ${problem[0]}`}>
+  <article>
+    <div class="band sky opening">
+      <div class="in">
+        <h1 class:list={['front', { tail: /[gjpqy]/.test(p.name) }]} data-solid>{p.name}</h1>
+        <div class="facts">
+          <div class="front" data-solid>
+            <p class="line">{p.line}</p>
+            {p.status && <p class="tag">{p.status}</p>}
+          </div>
+          <dl class="front" data-solid>
+            <div>
+              <dt>Built with</dt>
+              <dd>{p.stack.join(', ')}</dd>
+            </div>
+            <div>
+              <dt>Code</dt>
+              <dd>
+                <a href={p.repo}>{p.repo.replace('https://', '').split('/').map((part, i) => <>{i > 0 && <>/<wbr /></>}{part}</>)}</a>
+              </dd>
+            </div>
+            {
+              p.live && (
+                <div>
+                  <dt>Live</dt>
+                  <dd>
+                    <a href={p.live}>{p.live.replace('https://', '')}</a>
+                  </dd>
+                </div>
+              )
+            }
+          </dl>
+        </div>
+
+        {
+          p.id === 'doco' && (
+            <div class="pictures doco front" data-solid>
+              <Shot src={docoHome} phone={docoHomePhone} alt="DOCO's home screen: a passport that expires in 24 days, and recently added documents with their type, sender and date." widths={[480, 800, 1280]} sizes="(min-width: 1000px) 720px, 90vw" eager />
+              <Image src={scanEdges} alt="A photographed water bill with its four corners marked in red." widths={[200, 390]} sizes="(min-width: 1000px) 200px, 44vw" />
+              <Image src={scanResult} alt="The same bill, flattened into an upright white page." widths={[200, 390]} sizes="(min-width: 1000px) 200px, 44vw" />
+            </div>
+          )
+        }
+        {p.id === 'aldren' && <div class="exchange clear"><Exchange /></div>}
+        {
+          p.id === 'keybosho' && (
+            <div class="keys">
+              <p class="front keyline" data-solid data-key-line>In this profile Caps Lock acts as Ctrl, and the Menu key does nothing.</p>
+              <div class="top" data-ledge />
+              <Keyboard />
+            </div>
+          )
+        }
+        {
+          p.id === 'frenmot' && (
+            <div class="pictures pair front" data-solid>
+              <Shot src={reader} phone={readerPhone} alt="Frenmot's reader: tapping préfère shows that it is a form of préférer." widths={[480, 800, 1280]} sizes="(min-width: 1000px) 600px, 90vw" eager />
+              <Shot src={verbs} phone={verbsPhone} alt="Frenmot's conjugation tables for the verb prendre." widths={[480, 800, 1280]} sizes="(min-width: 1000px) 600px, 90vw" />
+            </div>
+          )
+        }
+      </div>
+      {p.id !== 'keybosho' && <div data-ledge />}
+    </div>
+
+    <div class="band story">
+      <div class="in clear">
+        <section>
+          <h2 class="front" data-solid>The problem</h2>
+          <div class="front" data-solid>{problem.map((t) => <p>{t}</p>)}</div>
+        </section>
+        <section>
+          <h2 class="front" data-solid>What I built</h2>
+          <ul class="front" data-solid>{built.map((t) => <li>{t}</li>)}</ul>
+        </section>
+        {
+          decisions.map((d, i) => (
+            <section>
+              <h2 class="front" data-solid>
+                {i === 0 ? 'A decision' : 'Another decision'}
+              </h2>
+              <div>
+                <div class="front" data-solid>
+                  <h3>{d.title}</h3>
+                  {d.body.map((t) => (
+                    <p>{t}</p>
+                  ))}
+                </div>
+                {p.id === 'keybosho' && i === 0 && (
+                  <div class="diagram" data-solid>
+                    <KeyTimeline />
+                  </div>
+                )}
+              </div>
+            </section>
+          ))
+        }
+        <section>
+          <h2 class="front" data-solid>Known limits</h2>
+          <ul class="front" data-solid>{limits.map((t) => <li>{t}</li>)}</ul>
+        </section>
+      </div>
+      <div data-ledge></div>
+    </div>
+  </article>
+
+  <aside class="band tint next" aria-label="More">
+    <div class="in">
+      <p class="front" data-solid>Next project</p>
+      <p class="name front" data-solid><a href={`/work/${next.id}/`}>{next.name}</a></p>
+      <p class="line front" data-solid>{next.line}</p>
+      <p class="front links clear" data-solid>
+        <a href="/#work">All projects</a>
+        <a href="/#contact">Contact</a>
+      </p>
+    </div>
+    <div data-ledge></div>
+  </aside>
+</Base>
+
+<script>
+  import '../../scripts/keyboard';
+</script>
+
+<style>
+  .opening {
+    padding-top: clamp(20px, 3vw, 44px);
+  }
+  h1 {
+    font-size: clamp(4.5rem, 22vw, min(var(--measure) * 0.17, 14.5rem));
+    line-height: 0.92;
+    letter-spacing: -0.025em;
+  }
+  /* A letter that reaches below the line needs room. */
+  .tail {
+    padding-bottom: 0.14em;
+  }
+  .facts {
+    display: grid;
+    gap: 24px 64px;
+    margin-top: clamp(16px, 2.4vw, 32px);
+    margin-bottom: clamp(32px, 4vw, 56px);
+  }
+  .facts .line {
+    max-width: 17em;
+  }
+  .tag {
+    margin-top: 12px;
+  }
+  dl {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 6.4rem minmax(0, 1fr);
+    gap: 12px;
+  }
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    overflow-wrap: anywhere;
+  }
+
+  .pictures {
+    display: grid;
+    gap: 16px;
+    margin-bottom: var(--lane);
+  }
+  .pictures :global(img) {
+    width: 100%;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+  }
+  .doco {
+    grid-template-columns: 1fr 1fr;
+  }
+  .doco > :global(:first-child) {
+    grid-column: 1 / -1;
+  }
+  .keyline {
+    max-width: 24em;
+    min-height: 3em;
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+  .top {
+    height: var(--lane);
+  }
+
+  .story section {
+    display: grid;
+    gap: 14px 64px;
+    padding-block: 34px;
+    border-top: 1px solid var(--rule);
+  }
+  .story section:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .story section:last-child {
+    padding-bottom: 0;
+  }
+  h2 {
+    font-size: clamp(2rem, 1.7rem + 1vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    margin-bottom: 10px;
+    font-family: var(--sans);
+    font-size: 1.3125rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .story p,
+  .story li {
+    max-width: 64ch;
+  }
+  .story p + p {
+    margin-top: 14px;
+  }
+  .story li {
+    padding-left: 22px;
+    position: relative;
+  }
+  .story li + li {
+    margin-top: 10px;
+  }
+  /* A short line, like the one under every section. */
+  .story li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 11px;
+    border-top: 3px solid var(--edge);
+  }
+  .diagram {
+    max-width: 720px;
+    margin-top: 28px;
+  }
+
+  .next .name {
+    margin-top: 6px;
+  }
+  .next .name a {
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.14em;
+  }
+  .next .line {
+    margin-top: 28px;
+  }
+  .links {
+    margin-top: 12px;
+  }
+
+  @media (min-width: 1000px) {
+    .facts {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    }
+    .facts dl {
+      padding-top: 8px;
+    }
+    /* The pictures stand on the line and leave him a place beside them. */
+    .pictures {
+      margin-bottom: 0;
+      margin-right: 130px;
+      align-items: end;
+      gap: 24px;
+    }
+    .pictures :global(img) {
+      border-bottom: 0;
+      border-radius: 8px 8px 0 0;
+    }
+    .doco {
+      grid-template-columns: minmax(0, 1fr) 200px 200px;
+    }
+    .doco > :global(:first-child) {
+      grid-column: auto;
+    }
+    .pair {
+      grid-template-columns: 1fr 1fr;
+    }
+    /* Just above the keys, on the left. He walks along the rest of the row. */
+    .keys {
+      position: relative;
+    }
+    .keyline {
+      position: absolute;
+      left: 0;
+      top: calc(var(--lane) - 14px);
+      transform: translateY(-100%);
+      min-height: 0;
+    }
+    .story section {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      padding-block: 44px;
+    }
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+// A screenshot. Wide ones become unreadable on a phone, so `phone` can give a
+// second picture for small windows.
+import { getImage, Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  phone?: ImageMetadata;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  eager?: boolean;
+}
+const { src, phone, alt, widths, sizes, eager = false } = Astro.props;
+const small = phone && (await getImage({ src: phone, widths: [360, Math.min(720, phone.width)], sizes: '90vw' }));
+---
+
+<picture>
+  {
+    small && phone && (
+      <source media="(max-width: 719px)" srcset={small.srcSet.attribute} sizes="90vw" width={phone.width} height={phone.height} />
+    )
+  }
+  <Image src={src} alt={alt} widths={widths} sizes={sizes} class="shot" loading={eager ? 'eager' : 'lazy'} />
+</picture>
+
+<style>
+  picture {
+    display: block;
+  }
+</style>

@@ -1,0 +1,81 @@
+---
+// The words of one project: its name and claim, then the facts. Two separate
+// blocks, so a layout can put a picture between them.
+import type { Project } from '../data/projects';
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+---
+
+<div class="front title" data-solid>
+  <h2 class="name" id={`${p.id}-title`}>{p.name}</h2>
+  <p class="line">{p.line}</p>
+  {p.status && <p class="tag">{p.status}</p>}
+</div>
+<div class="front facts" data-solid>
+  <p>{p.summary}</p>
+  <dl>
+    <div>
+      <dt>Built with</dt>
+      <dd>{p.stack.join(', ')}</dd>
+    </div>
+    {
+      p.limit && (
+        <div>
+          <dt>Known limit</dt>
+          <dd>{p.limit}</dd>
+        </div>
+      )
+    }
+  </dl>
+  <p class="links">
+    {
+      p.study && (
+        <a href={`/work/${p.id}/`}>
+          Read the case study<span class="visually-hidden"> on {p.name}</span>
+        </a>
+      )
+    }
+    {
+      p.live && (
+        <a href={p.live}>
+          Open the app<span class="visually-hidden">: {p.name}</span>
+        </a>
+      )
+    }
+    <a href={p.repo}>Code on GitHub<span class="visually-hidden">: {p.name}</span></a>
+  </p>
+</div>
+
+<style>
+  .line {
+    /* Clear of letters that hang below the line, like the y in KeyBoSho. */
+    margin-top: calc(var(--size-name) * 0.13 + 8px);
+    max-width: 17em;
+  }
+  .tag {
+    margin-top: 12px;
+  }
+  .facts {
+    max-width: 38rem;
+  }
+  dl {
+    display: grid;
+    gap: 10px;
+    margin-top: 22px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 6.4rem 1fr;
+    gap: 12px;
+  }
+  dt {
+    font-weight: 600;
+  }
+  .links {
+    margin-top: 16px;
+  }
+</style>

@@ -1,0 +1,98 @@
+---
+// Why KeyBoSho records what it did on key-down. Follows RemapProcessor.cs.
+---
+
+<figure class="front">
+  <figcaption>You hold Caps Lock, which acts as Ctrl in one profile. Then the profile changes.</figcaption>
+  <div class="lanes">
+    <div class="profiles" aria-hidden="true">
+      <span>Editor profile</span>
+      <span>Browser profile</span>
+    </div>
+    <div class="lane">
+      <p><b>Your finger</b> goes down on Caps Lock, and lets go later.</p>
+      <i class="bar finger"></i>
+    </div>
+    <div class="lane">
+      <p>
+        <b>Looking the key up again</b> on release: in this profile it is only Caps Lock. Nothing lets go of Ctrl, and it
+        stays stuck down.
+      </p>
+      <i class="bar stuck"></i>
+    </div>
+    <div class="lane">
+      <p><b>Undoing what was done</b> on key-down: Ctrl comes up with your finger.</p>
+      <i class="bar undone"></i>
+    </div>
+  </div>
+</figure>
+
+<style>
+  figcaption {
+    margin-bottom: 18px;
+    max-width: 44ch;
+    font-weight: 600;
+  }
+  .lanes {
+    --change: 46%;
+    --up: 72%;
+    position: relative;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .profiles {
+    display: grid;
+    grid-template-columns: var(--change) 1fr;
+    font-size: var(--size-label);
+    font-weight: 600;
+  }
+  .profiles span {
+    padding: 8px 14px;
+  }
+  .profiles span + span {
+    background: var(--sky);
+  }
+  /* The moment the profile changes. */
+  .lanes::before {
+    content: '';
+    position: absolute;
+    left: var(--change);
+    top: 0;
+    bottom: 0;
+    border-left: 2px dashed var(--ink);
+  }
+  .lane {
+    position: relative;
+    border-top: 1px solid var(--rule);
+    padding: 14px 0 20px;
+  }
+  .lane p {
+    position: relative;
+    margin: 0 14px 12px;
+    width: fit-content;
+    max-width: 48ch;
+    background: var(--page);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .lane b {
+    font-weight: 600;
+  }
+  .bar {
+    position: relative;
+    display: block;
+    height: 20px;
+    margin-left: 14px;
+    width: calc(var(--up) - 14px);
+    background: var(--ink);
+  }
+  .stuck {
+    width: calc(100% - 14px);
+    background: repeating-linear-gradient(100deg, var(--ink) 0 9px, transparent 9px 15px);
+  }
+  .undone {
+    background: var(--sky);
+    border: 2px solid var(--ink);
+  }
+</style>

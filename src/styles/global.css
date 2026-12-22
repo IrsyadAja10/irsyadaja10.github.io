@@ -1,0 +1,345 @@
+/* Titles: Libre Caslon Condensed. Text: Hanken Grotesk. Both variable, cut down
+   to Latin. The three small files hold nothing but the names of three languages. */
+@font-face {
+  font-family: 'Libre Caslon Condensed';
+  src: url('../assets/fonts/caslon.woff2') format('woff2');
+  font-weight: 500 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('../assets/fonts/hanken.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Tiro Bangla';
+  src: url('../assets/fonts/bangla.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Tiro Devanagari Hindi';
+  src: url('../assets/fonts/hindi.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gulzar';
+  src: url('../assets/fonts/urdu.woff2') format('woff2');
+  font-display: swap;
+}
+/* Stand-ins with the same average width and the same height, measured with the
+   words of this site, so nothing jumps when a font arrives. */
+@font-face {
+  font-family: 'Caslon stand-in';
+  src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Tinos Bold');
+  size-adjust: 92.7%;
+  ascent-override: 111.2%;
+  descent-override: 29.1%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Hanken stand-in';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 100.4%;
+  ascent-override: 99.6%;
+  descent-override: 30.2%;
+  line-gap-override: 0%;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --gutter: clamp(20px, 5vw, 72px);
+  /* Width of the content, and the widest it may get. */
+  --wide: 1360px;
+  --measure: min(100vw - 2 * var(--gutter), var(--wide));
+
+  /* Height of the walking figure, and of the free strip he needs. */
+  --figure: 108px;
+  --lane: calc(var(--figure) + 22px);
+  /* The line under every section. Pictures stand on it, and so does he. */
+  --bar: 6px;
+
+  --serif: 'Libre Caslon Condensed', 'Caslon stand-in', 'Times New Roman', serif;
+  --sans: 'Hanken Grotesk', 'Hanken stand-in', Arial, sans-serif;
+
+  --size-name: clamp(3.75rem, 2.3rem + 6.2vw, 7.5rem);
+  --size-line: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --size-text: 1.0625rem;
+  --size-label: 0.9375rem;
+}
+/* `.night` is a part of the page that is dark in both themes. It repeats the
+   colours, because light-dark() is worked out where a variable is declared. */
+:root,
+.night {
+  --page: light-dark(#ffffff, #0e1220);
+  --sky: light-dark(#a6c6ec, #23325f);
+  --tint: light-dark(#e8f0fa, #161d36);
+  --ink: light-dark(#141a30, #eef2fb);
+  --soft: light-dark(#4b546c, #b3bdd6);
+  --rule: light-dark(#ccd6e5, #35406a);
+  --edge: light-dark(#141a30, #a6c6ec);
+  /* Text on an ink button. */
+  --on-ink: light-dark(#ffffff, #0e1220);
+  /* Behind a marked word or a link under the pointer. */
+  --marker: light-dark(#cfe1f7, #3a4d8a);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'],
+.night {
+  color-scheme: dark;
+}
+.night {
+  --page: #1b2652;
+  --rule: #4a588f;
+  background: var(--page);
+  color: var(--ink);
+}
+@media (min-width: 720px) {
+  :root {
+    --figure: 156px;
+    --lane: calc(var(--figure) + 32px);
+    --size-text: 1.125rem;
+  }
+}
+@media (min-width: 1100px) {
+  :root {
+    --figure: 172px;
+    --lane: calc(var(--figure) + 20px);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 72px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  position: relative;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 var(--size-text) / 1.6 var(--sans);
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  text-wrap: balance;
+}
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.24em;
+}
+a:hover {
+  background: var(--marker);
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.skip:focus {
+  top: 12px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Controls that need JavaScript stay out of the page without it. */
+html:not(.js) .needs-js {
+  display: none !important;
+}
+
+/* The content column. */
+.in {
+  width: var(--measure);
+  margin-inline: auto;
+}
+
+/*
+  Stacking. The character sits between backgrounds and content, so when he
+  travels he passes behind text, never over it. For that to hold, sections must
+  not create a stacking context: no transform, filter, opacity or z-index on
+  `main`, `section` or `.in`. Only leaf blocks get `.front`.
+*/
+.front {
+  position: relative;
+  z-index: 2;
+}
+
+/* A section ends in a line. The strip above the line is where he stands. A
+   border, because backgrounds are dropped on paper and in high contrast mode. */
+.band {
+  position: relative;
+  padding-top: clamp(56px, 5.6vw, 80px);
+  border-bottom: var(--bar) solid var(--edge);
+}
+.band > [data-ledge] {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--lane);
+}
+/* Grey text would be too faint on the blue. */
+.sky {
+  --soft: var(--ink);
+  background: var(--sky);
+}
+.tint {
+  background: var(--tint);
+}
+/* Keeps the strip free of text. A margin, so it is not measured as text. */
+.clear {
+  margin-bottom: var(--lane);
+}
+
+.name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: var(--size-name);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.line {
+  font: 500 var(--size-line) / 1.14 var(--serif);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: transparent;
+  font-weight: 600;
+  text-decoration: none;
+}
+.button.solid {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.button:hover {
+  background: var(--page);
+  color: var(--ink);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.tag {
+  font-size: var(--size-label);
+  font-weight: 600;
+}
+
+/* On paper: white, and nothing that needs a screen. */
+@media print {
+  :root,
+  :root[data-theme],
+  .night {
+    color-scheme: light;
+    --page: #fff;
+    --sky: #fff;
+    --tint: #fff;
+    --ink: #141a30;
+    --soft: #4b546c;
+    --edge: #141a30;
+    --lane: 28px;
+    --size-name: 3.5rem;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .band {
+    padding-top: 32px;
+  }
+  #doco {
+    break-before: page;
+  }
+  .character-layer,
+  .board,
+  [data-key-line],
+  .panel,
+  .needs-js,
+  .skip,
+  nav {
+    display: none !important;
+  }
+  figure,
+  li {
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

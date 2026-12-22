@@ -1,0 +1,132 @@
+---
+// One request to ALDREN, from the sentence to the log. The order and the rules
+// follow ToolGateway.cs, Policies.cs and docs/SECURITY.md in its repository.
+const steps = [
+  ['Is this a real tool, with valid arguments?', ''],
+  ['Is the permission to change files on?', ''],
+  ['How risky is it?', 'Deleting always has to be confirmed.'],
+  ['Write “started” to the audit log', 'If that fails, nothing but reading is allowed.'],
+  ['Ask you, showing the full path', 'No answer in 60 seconds counts as no.'],
+  ['Run it, with a time limit', 'The file goes to the Recycle Bin.'],
+  ['Did it really happen?', ''],
+  ['Write “finished” to the audit log', ''],
+];
+---
+
+<div class="exchange">
+  <div class="front turn" data-solid>
+    <p class="who">You say</p>
+    <p class="said">“Delete the old invoice.”</p>
+  </div>
+  <div class="front turn" data-solid>
+    <p class="who">The model proposes</p>
+    <p class="said"><code>delete_file</code></p>
+    <p>with the path of the invoice. That is all it can do.</p>
+  </div>
+  <div class="front checks" data-solid>
+    <p class="who">Ordinary code does the rest</p>
+    <ol>
+      {
+        steps.map(([title, note]) => (
+          <li>
+            <b>{title}</b>
+            {note && <span>{note}</span>}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</div>
+
+<style>
+  .exchange {
+    display: grid;
+    gap: 28px 56px;
+  }
+  .who {
+    font-weight: 600;
+    font-size: var(--size-label);
+  }
+  .said {
+    font: 500 var(--size-line) / 1.12 var(--serif);
+    letter-spacing: -0.012em;
+    margin-block: 6px 8px;
+  }
+  code {
+    font: 600 0.66em/1 ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+    background: var(--marker);
+    padding: 0.14em 0.34em;
+    border-radius: 3px;
+  }
+  .checks {
+    border-top: 1px solid var(--rule);
+    padding-top: 18px;
+  }
+  ol {
+    counter-reset: step;
+    margin-top: 12px;
+    display: grid;
+    gap: 14px 40px;
+  }
+  li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 2.1em;
+    line-height: 1.4;
+  }
+  li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: -0.1em;
+    font: 600 1.5em/1 var(--serif);
+  }
+  b {
+    display: block;
+    font-weight: 600;
+  }
+  li span {
+    display: block;
+    font-size: 1rem;
+    color: var(--soft);
+  }
+  @media (min-width: 720px) {
+    .exchange {
+      grid-template-columns: 1fr 1fr;
+    }
+    .checks {
+      grid-column: 1 / -1;
+      padding-top: 26px;
+    }
+    ol {
+      margin-top: 18px;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  /* The talk on the left, the checks beside it. */
+  @media (min-width: 1000px) {
+    .exchange {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      grid-template-rows: auto 1fr;
+      gap: 32px clamp(40px, 5vw, 80px);
+      padding-top: 34px;
+      border-top: 1px solid var(--rule);
+    }
+    .said {
+      font-size: clamp(2.5rem, 1.6rem + 1.9vw, 3.25rem);
+    }
+    .checks {
+      grid-area: 1 / 2 / 3 / 3;
+      padding-top: 0;
+      border-top: 0;
+    }
+    ol {
+      margin-top: 14px;
+      grid-template-rows: repeat(4, auto);
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-template-columns: none;
+      gap: 18px 40px;
+    }
+  }
+</style>
