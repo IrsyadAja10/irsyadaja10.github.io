@@ -1,24 +1,43 @@
-/* Titles: Libre Caslon Condensed. Text: Hanken Grotesk. Both variable, cut down
-   to Latin. The three small files hold nothing but the names of three languages. */
+/* Google Sans Flex for everything you read, Google Sans Code for code. Both are
+   variable and cut down to Latin. The other files hold a few letters each: three
+   projects bring their own typeface, and three languages their own script. */
 @font-face {
-  font-family: 'Libre Caslon Condensed';
-  src: url('../assets/fonts/caslon.woff2') format('woff2');
-  font-weight: 500 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Hanken Grotesk';
-  src: url('../assets/fonts/hanken.woff2') format('woff2');
+  font-family: 'Google Sans Flex';
+  src: url('../assets/fonts/sans.woff2') format('woff2');
   font-weight: 400 700;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Tiro Bangla';
+  font-family: 'Google Sans Code';
+  src: url('../assets/fonts/mono.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Doto';
+  src: url('../assets/fonts/doto.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../assets/fonts/fraunces.woff2') format('woff2');
+  font-weight: 300 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../assets/fonts/newsreader.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Anek Bangla';
   src: url('../assets/fonts/bangla.woff2') format('woff2');
   font-display: swap;
 }
 @font-face {
-  font-family: 'Tiro Devanagari Hindi';
+  font-family: 'Anek Devanagari';
   src: url('../assets/fonts/hindi.woff2') format('woff2');
   font-display: swap;
 }
@@ -27,62 +46,78 @@
   src: url('../assets/fonts/urdu.woff2') format('woff2');
   font-display: swap;
 }
-/* Stand-ins with the same average width and the same height, measured with the
-   words of this site, so nothing jumps when a font arrives. */
+/* Arial, stretched to the width and height of the real thing, so nothing jumps
+   when the font arrives. Measured with the words of this site. */
 @font-face {
-  font-family: 'Caslon stand-in';
-  src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'), local('Tinos Bold');
-  size-adjust: 92.7%;
-  ascent-override: 111.2%;
-  descent-override: 29.1%;
+  font-family: 'Sans stand-in';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
+  font-weight: 400 500;
+  size-adjust: 102.7%;
+  ascent-override: 94.1%;
+  descent-override: 27.9%;
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'Hanken stand-in';
-  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
-  size-adjust: 100.4%;
-  ascent-override: 99.6%;
-  descent-override: 30.2%;
+  font-family: 'Sans stand-in';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold');
+  font-weight: 501 700;
+  size-adjust: 97.6%;
+  ascent-override: 98.9%;
+  descent-override: 29.3%;
   line-gap-override: 0%;
 }
 
 :root {
   color-scheme: light dark;
 
-  --gutter: clamp(20px, 5vw, 72px);
+  --sans: 'Google Sans Flex', 'Sans stand-in', system-ui, sans-serif;
+  --mono: 'Google Sans Code', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  --size-display: clamp(2.5rem, 1.55rem + 4.3vw, 4.75rem);
+  --size-title: clamp(1.75rem, 1.4rem + 1.55vw, 2.75rem);
+  --size-lead: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+  --size-text: 1.0625rem;
+  --size-small: 0.9375rem;
+  --size-tiny: 0.8125rem;
+
+  --gutter: clamp(16px, 4vw, 48px);
   /* Width of the content, and the widest it may get. */
-  --wide: 1360px;
+  --wide: 1200px;
   --measure: min(100vw - 2 * var(--gutter), var(--wide));
+  /* Between two parts of the page. */
+  --space: clamp(88px, 10vw, 152px);
+
+  --round-stage: clamp(24px, 2.8vw, 36px);
+  --round-card: 20px;
+  --round-item: 12px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --quick: 0.18s;
 
   /* Height of the walking figure, and of the free strip he needs. */
   --figure: 108px;
-  --lane: calc(var(--figure) + 22px);
-  /* The line under every section. Pictures stand on it, and so does he. */
-  --bar: 6px;
-
-  --serif: 'Libre Caslon Condensed', 'Caslon stand-in', 'Times New Roman', serif;
-  --sans: 'Hanken Grotesk', 'Hanken stand-in', Arial, sans-serif;
-
-  --size-name: clamp(3.75rem, 2.3rem + 6.2vw, 7.5rem);
-  --size-line: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
-  --size-text: 1.0625rem;
-  --size-label: 0.9375rem;
+  --lane: calc(var(--figure) + 6px);
 }
-/* `.night` is a part of the page that is dark in both themes. It repeats the
-   colours, because light-dark() is worked out where a variable is declared. */
+/* `.night` is a part that is dark in both themes. It repeats the colours, because
+   light-dark() is worked out where a variable is declared. */
 :root,
 .night {
-  --page: light-dark(#ffffff, #0e1220);
-  --sky: light-dark(#a6c6ec, #23325f);
-  --tint: light-dark(#e8f0fa, #161d36);
-  --ink: light-dark(#141a30, #eef2fb);
-  --soft: light-dark(#4b546c, #b3bdd6);
-  --rule: light-dark(#ccd6e5, #35406a);
-  --edge: light-dark(#141a30, #a6c6ec);
-  /* Text on an ink button. */
-  --on-ink: light-dark(#ffffff, #0e1220);
-  /* Behind a marked word or a link under the pointer. */
-  --marker: light-dark(#cfe1f7, #3a4d8a);
+  --page: light-dark(#ffffff, #0b0c0f);
+  /* A panel on the page, a pressed part of a panel, and a card on a panel. */
+  --well: light-dark(#f4f5f7, #15171c);
+  --well-2: light-dark(#e7eaee, #23262e);
+  --card: light-dark(#ffffff, #1b1e24);
+  --ink: light-dark(#0f1219, #f3f4f7);
+  --soft: light-dark(#596172, #a0a7b4);
+  --line: light-dark(rgb(15 18 25 / 0.1), rgb(255 255 255 / 0.11));
+  --accent: light-dark(#1f52d3, #92b6ff);
+  --on-ink: light-dark(#ffffff, #0b0c0f);
+  --ink-hover: light-dark(#2d323e, #d5d9e2);
+  --sky-top: light-dark(#d6e7fa, #1b2a50);
+  --sky: light-dark(#abcdf2, #263a6e);
+  --select: light-dark(rgb(31 82 211 / 0.2), rgb(146 182 255 / 0.35));
+  --shadow-card: light-dark(0 1px 2px rgb(15 18 25 / 0.05), 0 1px 2px rgb(0 0 0 / 0.3));
+  --lift: light-dark(rgb(15 18 25 / 0.14), rgb(0 0 0 / 0.6));
 }
 :root[data-theme='light'] {
   color-scheme: light;
@@ -92,22 +127,17 @@
   color-scheme: dark;
 }
 .night {
-  --page: #1b2652;
-  --rule: #4a588f;
-  background: var(--page);
   color: var(--ink);
 }
 @media (min-width: 720px) {
   :root {
-    --figure: 156px;
-    --lane: calc(var(--figure) + 32px);
-    --size-text: 1.125rem;
+    --figure: 144px;
+    --lane: calc(var(--figure) + 8px);
   }
 }
 @media (min-width: 1100px) {
   :root {
-    --figure: 172px;
-    --lane: calc(var(--figure) + 20px);
+    --figure: 160px;
   }
 }
 
@@ -117,26 +147,31 @@
   box-sizing: border-box;
 }
 html {
-  scroll-padding-top: 72px;
+  scroll-padding-top: 84px;
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 body {
   margin: 0;
   position: relative;
   background: var(--page);
   color: var(--ink);
-  font: 400 var(--size-text) / 1.6 var(--sans);
+  font: 400 var(--size-text) / 1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
 }
 h1,
 h2,
 h3,
+h4,
 p,
 ul,
 ol,
 dl,
 dd,
-figure {
+figure,
+blockquote {
   margin: 0;
   padding: 0;
 }
@@ -152,9 +187,11 @@ svg {
 }
 h1,
 h2,
-h3 {
-  font-family: var(--serif);
+h3,
+h4 {
   font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   text-wrap: balance;
 }
 p,
@@ -162,33 +199,49 @@ li,
 dd {
   text-wrap: pretty;
 }
-
+b,
+strong {
+  font-weight: 600;
+}
 a {
   color: inherit;
+  text-decoration-color: var(--line);
   text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.24em;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--quick);
 }
-a:hover {
-  background: var(--marker);
-}
-:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
-button {
+button,
+input {
   font: inherit;
   color: inherit;
+  letter-spacing: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2.5px;
+}
+::selection {
+  background: var(--select);
 }
 
 .skip {
   position: absolute;
-  left: 12px;
+  left: 16px;
   top: -80px;
   z-index: 100;
-  padding: 10px 16px;
+  padding: 12px 20px;
+  border-radius: 99px;
   background: var(--ink);
   color: var(--on-ink);
+  font-weight: 560;
+  text-decoration: none;
 }
 .skip:focus {
   top: 12px;
@@ -223,81 +276,187 @@ html:not(.js) .needs-js {
   z-index: 2;
 }
 
-/* A section ends in a line. The strip above the line is where he stands. A
-   border, because backgrounds are dropped on paper and in high contrast mode. */
-.band {
-  position: relative;
-  padding-top: clamp(56px, 5.6vw, 80px);
-  border-bottom: var(--bar) solid var(--edge);
+/* A part of the page: its head, then a panel. He stands on the panel, in the
+   space beside the head. */
+.part {
+  padding-top: var(--space);
+  /* A link to a part goes to its head, not to the space above it. */
+  scroll-margin-top: calc(14px - var(--space));
 }
-.band > [data-ledge] {
+.head {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: var(--lane);
+  margin-bottom: 0;
+}
+.head > .front {
+  /* Leaves him a place on the right. */
+  margin-right: 88px;
+  padding-bottom: 20px;
+}
+.head > [data-ledge] {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  /* Almost clear of the round corner of the panel. */
+  inset: auto 10px 0 0;
   height: var(--lane);
 }
-/* Grey text would be too faint on the blue. */
-.sky {
-  --soft: var(--ink);
-  background: var(--sky);
-}
-.tint {
-  background: var(--tint);
-}
-/* Keeps the strip free of text. A margin, so it is not measured as text. */
-.clear {
-  margin-bottom: var(--lane);
+@media (min-width: 720px) {
+  .head > .front {
+    margin-right: 150px;
+    max-width: 47rem;
+    padding-bottom: 32px;
+  }
+  .head > [data-ledge] {
+    right: 28px;
+  }
 }
 
-.name {
-  font-family: var(--serif);
+/* A name in black, and what it is in grey. */
+.title {
+  font-size: var(--size-title);
   font-weight: 600;
-  font-size: var(--size-name);
-  line-height: 0.92;
-  letter-spacing: -0.02em;
+  line-height: 1.12;
+  letter-spacing: -0.032em;
 }
-.line {
-  font: 500 var(--size-line) / 1.14 var(--serif);
-  letter-spacing: -0.005em;
-  text-wrap: balance;
+.title > span {
+  color: var(--soft);
+}
+.lead {
+  font-size: var(--size-lead);
+  line-height: 1.5;
+  letter-spacing: -0.008em;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 8px;
   min-height: 48px;
-  padding: 0 22px;
-  border: 2px solid var(--ink);
-  border-radius: 3px;
-  background: transparent;
-  font-weight: 600;
+  padding: 0 20px;
+  border-radius: 99px;
+  background: var(--well-2);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 560;
+  letter-spacing: -0.008em;
+  white-space: nowrap;
   text-decoration: none;
+  transition:
+    background-color var(--quick),
+    transform 0.3s var(--ease);
+}
+.button svg {
+  flex: none;
+  transition: transform 0.3s var(--ease);
+}
+.button:active {
+  transform: scale(0.96);
 }
 .button.solid {
   background: var(--ink);
   color: var(--on-ink);
 }
-.button:hover {
-  background: var(--page);
-  color: var(--ink);
+.button.small {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: var(--size-small);
+}
+@media (hover: hover) {
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+  .button:hover {
+    background: light-dark(#dbdfe5, #2f333d);
+  }
+  .button.solid:hover {
+    background: var(--ink-hover);
+  }
+  .button:hover .go {
+    transform: translateX(3px);
+  }
+  .button:hover .out {
+    transform: translate(2px, -2px);
+  }
 }
 
-.links {
+.tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 28px;
+  gap: 6px;
 }
-.links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600;
+.tags li {
+  padding: 4px 10px 5px;
+  border-radius: 8px;
+  background: var(--well);
+  color: var(--soft);
+  font-size: var(--size-tiny);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.status {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 3px 10px 4px;
+  border-radius: 99px;
+  background: var(--well-2);
+  color: var(--ink);
+  font-size: var(--size-tiny);
+  font-weight: 560;
+  line-height: 1.4;
+  letter-spacing: 0;
 }
 
-.tag {
-  font-size: var(--size-label);
-  font-weight: 600;
+.panel-card {
+  position: relative;
+  z-index: 2;
+  border-radius: var(--round-stage);
+  background: var(--well);
+}
+
+/* From one page to the next: the icon and the name of a project travel along. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-group(*) {
+  animation-duration: 0.42s;
+  animation-timing-function: var(--ease);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Windows high contrast paints every surface in one colour. Edges take over. */
+@media (forced-colors: active) {
+  .island,
+  .button,
+  .panel-card,
+  .stage,
+  .panel,
+  .stage :is(button, .key, .pill, .card, .slip, .swatch),
+  .panel :is(.panel-said, .panel-asked, .panel-picks button, .panel-form button, .panel-form input),
+  [data-portrait] [data-ask] {
+    border: 1px solid;
+  }
+  .stage [aria-pressed='true'] {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
 }
 
 /* On paper: white, and nothing that needs a screen. */
@@ -307,31 +466,24 @@ html:not(.js) .needs-js {
   .night {
     color-scheme: light;
     --page: #fff;
-    --sky: #fff;
-    --tint: #fff;
-    --ink: #141a30;
-    --soft: #4b546c;
-    --edge: #141a30;
-    --lane: 28px;
-    --size-name: 3.5rem;
+    --well: #fff;
+    --card: #fff;
+    --ink: #0f1219;
+    --soft: #4b5260;
+    --lane: 0px;
+    --space: 40px;
   }
   body {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
-  .band {
-    padding-top: 32px;
-  }
-  #doco {
-    break-before: page;
-  }
   .character-layer,
-  .board,
-  [data-key-line],
+  .stage,
   .panel,
   .needs-js,
   .skip,
-  nav {
+  nav,
+  footer {
     display: none !important;
   }
   figure,

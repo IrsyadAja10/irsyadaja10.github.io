@@ -1,0 +1,444 @@
+---
+// Atmoxis in small: one day, set like the front page of the app. Drag the sun along
+// its arc and the hour, the temperature and the sky follow. After sunset the page
+// takes the app's dark colours. Without JavaScript it stays at twenty past one.
+import { now, place, sunrise, sunset } from '../../data/atmoxis';
+import { arc, arcPath, at, clock, contours } from '../../demos/day';
+
+const today = at(now);
+const cloud = 'M18 60H102A18 18 0 0 0 104 24A26 26 0 0 0 56 14A20 20 0 0 0 22 30A15 15 0 0 0 18 60Z';
+const rays = Array.from({ length: 12 }, (_, i) => {
+  const a = (i / 12) * Math.PI * 2;
+  const on = (r: number) => `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`;
+  return `M${on(34)}L${on(44)}`;
+}).join('');
+const drops = [64, 80, 96, 112, 128, 72, 120];
+const stars = [[40, 34], [160, 28], [150, 110], [52, 118]];
+---
+
+<div class="stage" data-demo="atmoxis" inert role="group" aria-label="Try Atmoxis: move the sun through a day">
+  <div class="report">
+    <p class="when"><b data-clock>{clock(now)}</b> {place.day}</p>
+    <p class="place">{place.name}</p>
+    <p class="region">{place.region}</p>
+    <p class="degrees"><span data-degrees>{today.degrees}</span><sup>°C</sup></p>
+    <p class="sentence" data-sentence>{today.sentence}</p>
+  </div>
+
+  <div class="sheet">
+    <svg class="contours" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {contours().map((d, i) => <path d={d} opacity={(0.42 - i * 0.05).toFixed(2)} />)}
+    </svg>
+    <p class="pressure"><span data-pressure>{today.pressure}</span> hPa</p>
+
+    <svg class="sky" viewBox="0 0 200 160" data-sky={today.sky} data-day={String(today.day)} aria-hidden="true">
+      <g class="stars">{stars.map(([x, y]) => <path d={`M${x! - 4} ${y}h8M${x} ${y! - 4}v8`} />)}</g>
+      <g class="light">
+        <g class="sun">
+          <path class="rays" d={rays} />
+          <circle r="24" />
+        </g>
+        <path class="moon" d="M-3.3 -25.8A26 26 0 1 0 24.8 7.9A22 22 0 0 1 -3.3 -25.8Z" />
+      </g>
+      <g class="cloud back"><path transform="translate(68 34) scale(.8)" d={cloud} /></g>
+      <g class="drops">{drops.map((x, i) => <path d={`M${x} 112l-4 12`} style={`animation-delay:${-i * 0.27}s`} />)}</g>
+      <g class="cloud front"><path transform="translate(34 58)" d={cloud} /></g>
+    </svg>
+
+    <div class="arc" data-arc>
+      <svg viewBox={`0 0 ${arc.width} ${arc.height}`} aria-hidden="true">
+        <path class="line" d={`M${arc.cx - arc.rx - 8} ${arc.base}H${arc.cx + arc.rx + 8}`} />
+        <path class="line rest" d={arcPath} />
+        <path class="gone" d={arcPath} pathLength="1" data-gone style={`stroke-dashoffset:${(1 - today.way).toFixed(4)}`} />
+        <g class="handle" data-handle transform={`translate(${today.x.toFixed(2)} ${today.y.toFixed(2)})`}>
+          <circle class="ring" r="15" />
+          <circle class="dot" r="7.5" />
+        </g>
+      </svg>
+      <input
+        class="needs-js"
+        type="range"
+        min="0"
+        max="1439"
+        step="10"
+        value={now}
+        aria-label="Time of day"
+        aria-valuetext={clock(now)}
+        data-time
+      />
+    </div>
+    <div class="times">
+      <p>Sunrise <b>{clock(sunrise)}</b></p>
+      <p class="left" data-caption>{today.caption}</p>
+      <p>Sunset <b>{clock(sunset)}</b></p>
+    </div>
+    <p class="hint needs-js">Drag the sun</p>
+  </div>
+</div>
+
+<style>
+  .stage {
+    --paper: light-dark(#f2eee5, #14181c);
+    --sheet: light-dark(#faf8f3, #1a1f24);
+    --text: light-dark(#191c1f, #ece7dc);
+    --text-2: light-dark(#55595e, #a6a29a);
+    --rule: light-dark(#d8d1c3, #2f353b);
+    --rule-strong: light-dark(#b9b09f, #565e67);
+    --cold: light-dark(#2c5874, #86b0cd);
+    --signal: light-dark(#b83e0b, #f07b45);
+    --fraunces: 'Fraunces', Georgia, serif;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 22px;
+    padding: 22px 14px 14px;
+    border-radius: var(--round-stage);
+    background: var(--paper);
+    color: var(--text);
+    overflow: clip;
+    transition:
+      background-color 0.6s,
+      color 0.6s;
+  }
+
+  .report {
+    padding-inline: 8px;
+  }
+  .when {
+    color: var(--text-2);
+    font-size: 0.9375rem;
+  }
+  .when b {
+    display: inline-block;
+    min-width: 3.1em;
+    color: var(--text);
+    font-weight: 560;
+    font-variant-numeric: tabular-nums;
+  }
+  .place {
+    margin-top: 10px;
+    font: 400 2.5rem / 1.05 var(--fraunces);
+    letter-spacing: -0.02em;
+  }
+  .region {
+    margin-top: 2px;
+    color: var(--text-2);
+    font-size: 0.9375rem;
+  }
+  .degrees {
+    display: flex;
+    margin-top: 14px;
+    font: 300 clamp(7.5rem, 36vw, 9rem) / 0.86 var(--fraunces);
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.05em;
+  }
+  .degrees sup {
+    margin: 0.5em 0 0 0.4em;
+    color: var(--text-2);
+    /* In the big face the little circle would be a hair. */
+    font: 400 0.19em / 1 var(--sans);
+    letter-spacing: -0.02em;
+    vertical-align: baseline;
+  }
+  .sentence {
+    /* Two lines on every device, whatever the weather. */
+    min-height: 3em;
+    max-width: 34ch;
+    margin-top: 18px;
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+
+  .sheet {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    padding: 26px 18px 18px;
+    border-radius: 14px;
+    background: var(--sheet);
+    box-shadow: inset 0 0 0 1px var(--rule);
+    overflow: hidden;
+    transition:
+      background-color 0.6s,
+      box-shadow 0.6s;
+  }
+  .contours {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .contours path {
+    fill: none;
+    stroke: var(--cold);
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+  .pressure {
+    position: absolute;
+    left: 16px;
+    top: 12px;
+    color: var(--cold);
+    font-size: 0.8125rem;
+  }
+
+  .sky {
+    position: relative;
+    width: 210px;
+    overflow: visible;
+  }
+  .sky path,
+  .sky circle {
+    stroke: var(--text);
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+    transition:
+      fill 0.6s,
+      stroke 0.6s;
+  }
+  .sky g {
+    transition:
+      transform 0.9s var(--ease),
+      opacity 0.45s;
+  }
+  .light {
+    transform: translate(128px, 58px) scale(0.78);
+  }
+  [data-sky='clear'] .light {
+    transform: translate(100px, 78px);
+  }
+  [data-sky='overcast'] .light,
+  [data-sky='rain'] .light {
+    transform: translate(120px, 78px) scale(0.6);
+    opacity: 0;
+  }
+  .sun circle {
+    fill: var(--signal);
+    stroke: none;
+  }
+  .sun .rays {
+    fill: none;
+    stroke: var(--signal);
+    animation: turn 60s linear infinite;
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  .moon {
+    fill: var(--sheet);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  [data-day='false'] .sun {
+    opacity: 0;
+  }
+  [data-day='false'] .moon {
+    opacity: 1;
+  }
+  .stars {
+    opacity: 0;
+  }
+  .stars path {
+    fill: none;
+    stroke: var(--text-2);
+  }
+  [data-day='false'][data-sky='clear'] .stars {
+    opacity: 1;
+  }
+  .cloud path {
+    fill: var(--sheet);
+  }
+  .cloud.back path {
+    fill: var(--paper);
+  }
+  [data-sky='clear'] .front {
+    transform: translateX(-46px);
+    opacity: 0;
+  }
+  [data-sky='rain'] .front {
+    transform: translate(6px, -18px);
+  }
+  .back {
+    transform: translateX(46px);
+    opacity: 0;
+  }
+  [data-sky='overcast'] .back {
+    transform: none;
+    opacity: 1;
+  }
+  .drops {
+    opacity: 0;
+  }
+  .drops path {
+    stroke: var(--cold);
+    animation: fall 1.4s linear infinite;
+  }
+  [data-sky='rain'] .drops {
+    opacity: 1;
+  }
+  @keyframes fall {
+    0% {
+      transform: translateY(-14px);
+      opacity: 0;
+    }
+    15%,
+    70% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+  }
+
+  .arc {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    margin-top: 6px;
+    cursor: grab;
+    /* Sideways moves the sun, up and down still scrolls the page. */
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .arc:active {
+    cursor: grabbing;
+  }
+  .arc svg {
+    width: 100%;
+    overflow: visible;
+  }
+  .arc path {
+    fill: none;
+    stroke: var(--rule-strong);
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+  .arc .rest {
+    stroke-dasharray: 2 5;
+    stroke-width: 1.5px;
+  }
+  .arc .gone {
+    stroke: var(--signal);
+    stroke-width: 2px;
+    stroke-dasharray: 1;
+    vector-effect: none;
+  }
+  .handle .dot {
+    fill: var(--signal);
+    stroke: var(--signal);
+    stroke-width: 1.5px;
+  }
+  .handle .ring {
+    fill: var(--signal);
+    opacity: 0.18;
+    transition: opacity 0.2s;
+  }
+  .handle:global(.set) .dot {
+    fill: var(--paper);
+    stroke: var(--text-2);
+  }
+  .handle:global(.set) .ring {
+    fill: var(--text-2);
+  }
+  .arc input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    /* The script reads the finger itself, because the sun moves on a curve. */
+    pointer-events: none;
+  }
+  .arc:has(:focus-visible) .ring {
+    opacity: 1;
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 2.5px;
+  }
+  .times {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 8px;
+    width: 100%;
+    max-width: 360px;
+    margin-top: 6px;
+    color: var(--text-2);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  .times b {
+    display: block;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .times p:last-child {
+    text-align: right;
+  }
+  .times .left {
+    color: var(--text);
+  }
+  .hint {
+    position: absolute;
+    right: 16px;
+    top: 12px;
+    padding: 2px 11px 3px;
+    border-radius: 99px;
+    background: var(--signal);
+    color: light-dark(#fff, #14181c);
+    font-size: 0.8125rem;
+    font-weight: 560;
+    transition: opacity 0.3s;
+  }
+  .hint:global(.gone) {
+    opacity: 0;
+  }
+
+  @media (min-width: 860px) {
+    .stage {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+      gap: 32px;
+      padding: 18px 18px 18px clamp(28px, 3.6vw, 48px);
+    }
+    .report {
+      display: flex;
+      flex-direction: column;
+      padding: 22px 0 20px;
+    }
+    .place {
+      margin-top: 14px;
+      font-size: 3.25rem;
+    }
+    .degrees {
+      margin-top: auto;
+      font-size: clamp(10rem, 18vw, 15rem);
+    }
+    .sentence {
+      margin-top: 26px;
+      font-size: 1.25rem;
+    }
+    .sheet {
+      padding: 40px 32px 26px;
+      border-radius: 20px;
+    }
+    .sky {
+      width: 250px;
+    }
+    .hint,
+    .pressure {
+      top: 18px;
+    }
+    .pressure {
+      left: 22px;
+    }
+    .hint {
+      right: 20px;
+    }
+  }
+</style>

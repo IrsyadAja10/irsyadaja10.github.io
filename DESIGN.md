@@ -14,114 +14,106 @@ KeyBoSho sits between a keyboard and Windows. Frenmot keeps its data in the
 browser. SelfReign has no internet permission. **The software runs on the
 user's own machine.** Every direction, in both rounds, starts from there.
 
-## Why there is a second version
+## Why there is a third version
 
-Version 1 was a yellow page with a shelf of machines, one wide heavy typeface and
-a small figure among the objects. The drawn face did not look like me, because it
-had been drawn by eye, and the page showed a drawing of my work before it showed
-who I am. The first round is kept at the end of this file.
+Version 1 was a yellow page with a shelf of machines, and the drawn face did not
+look like me. Version 2 was a magazine cover with a measured portrait. The face was
+better, but the font and the finish of the interface did not feel polished. What
+worked was that the projects were part of the site itself.
 
-## Three directions
+A condensed book serif told a story about magazines, not about
+software. Flat bands of colour, thick lines and squarish buttons left every screen
+looking half done, and screenshots of the apps were too small to read on a phone.
 
-Thirty-two open typefaces were set in his real headline first, and only then was
-each direction built as a real page, by day, at night and on a phone.
+Both older rounds are kept at the end of this file.
 
-### A. The portrait
+## The idea: a quiet frame, and the software running in it
 
-The first screen is the cover of a magazine about one person. His name runs
-across the whole width, a large drawn portrait rises between the two words, and
-his projects are the cover lines. Libre Caslon Condensed for names, Hanken
-Grotesk for reading. Sky blue by day, the navy of his tie at night.
+The answer was in the repositories. The five main apps are finished things,
+and each has a look of its own: the dots of DOCO, the dark island of ALDREN, the
+keys of KeyBoSho, the paper cards of Frenmot, the almanac of Atmoxis. A site that
+adds a sixth loud style on top competes with them. So the frame went quiet (white
+or almost black, one grey, one typeface), and every project got a **stage** in its
+own colours and its own typeface, with a small part of the app that works.
 
-### B. The poster
+A recruiter does not have to believe a description. They can drag the corner of a
+scan, refuse a deletion or grade a flashcard, on a phone, in the page.
 
-Every section is a poster in one strong colour, with the project's name as large
-as the page and a screenshot laid over the letters. Anek Latin in its heaviest
-condensed cut. No portrait on the first screen.
+What each working copy shows is a rule taken from the code of the real app:
 
-### C. The desktop
+| Stage | What you can do | What it follows |
+|---|---|---|
+| DOCO | Drag the corners of a photographed letter, look at the flat page, file it, search inside it | The scan editor. The page is flattened with the same four-point mapping |
+| ALDREN | Ask for something and answer the question it asks back | The order of checks in `ToolGateway.cs`: a refusal is logged too, and silence counts as no |
+| KeyBoSho | Press any key on your own keyboard, or switch the profile | The keyboard page, with a sample profile |
+| Frenmot | Tap a word in a text, keep it, review it | The word lookup and the scheduler, which is a port of `srs.js` |
+| Atmoxis | Drag the sun through a day | The front page of the app, on one sample day in June |
 
-The page is the screen of a computer, since that is where his software lives.
-Sections are windows, projects are icons in a dock, and he stands on the title
-bars. Stack Sans Notch on a lilac and blue ground.
-
-## One round of review
-
-The same three pages were compared from three points of view. A came out first in
-all of them, for different reasons.
-
-| | Why A and not B or C | What was wrong with A | Worth taking from B and C |
-|---|---|---|---|
-| **Hiring manager** | Only A says in plain words what all five projects are. | The first screen was so tall that a laptop showed no project at all. | B: large screenshots with nothing cropped. C: DOCO visible right at the start. |
-| **Designer** | Only A's typeface can carry the page without shouting. | Too many type sizes, shoulders cut like a sticker, and not yet a real cover. | B: the head breaking into the name. C: window edges as places to stand. |
-| **Frontend engineer** | Only A's idea survives long names and a 360 px phone. | "See the work" was below the fold at 1366 by 768, and the portrait and the figure made two of him. | B: one flat colour per project. C: a compact list of projects on phones. |
-
-## Decision: A, as a real cover
-
-It was changed before it was built, with the best parts of the other two:
-
-- **A cover, not a banner.** The name spans the page, his hair rises between the
-  two words (from B), and all five projects are in the first screen as links
-  (from C, on phones as a compact list).
-- **"See the work" is above the fold** at 1366 by 768, and the DOCO screenshot
-  follows right behind it.
-- **One of him at a time.** While the portrait is in view, the small figure stays
-  away. When the portrait has gone, he flies in.
-- **The portrait is alive.** It blinks, follows the pointer and speaks the
-  answers. The speech bubble beside his mouth is a real button.
-- **Each project shows its own kind of evidence.** DOCO its screens, ALDREN the
-  eight checks between a wish and a deleted file, KeyBoSho a keyboard you can
-  press, Frenmot a French sentence, Atmoxis its almanac page.
-
-B lost because its volume leaves nothing louder for what matters. C lost because a
-visitor first has to learn the desktop, and that costs the ten seconds.
+They are rebuilt for this page with sample data, and the page says so. Nothing is
+sent anywhere.
 
 ## Rules
 
-**Colour.** One blue in two moods. By day `#a6c6ec`, a clear sky. At night
-`#23325f`, near the navy of his tie. Around it white, a tint of the same blue,
-and an ink of `#141a30`. ALDREN's section is dark in both themes, because that
-page is about what happens when nobody is looking. Flat colour only: no fades,
-no shadows, no see-through panels. Every other colour comes from a screenshot or
-from his face. All text has a contrast of at least 6 to 1.
+**Type.** Google Sans Flex for everything. Eighteen open typefaces were set in the
+real headline, the introduction and the small labels before it was chosen. It has
+an optical size axis, so a heading is drawn tight and a label is drawn open from
+the same file, and its round letters sit well beside the drawn portrait. Inter and
+Geist would have done the job too, and nobody would have remembered it. Headings
+are semibold in two tones: the name in ink with a full stop, and what it is in
+grey. Google Sans Code is for code only. Three projects bring their own typeface,
+and only inside their stage: Doto for DOCO, Newsreader for Frenmot, Fraunces for
+Atmoxis. The names of his other languages are set in their own scripts, in Anek
+Bangla, Anek Devanagari and Gulzar. All fonts are served from the site and cut down
+to the letters it needs. A stand-in with the same average width keeps the page from
+jumping while they load.
 
-**Type.** Libre Caslon Condensed, semibold, for names and claims: a text face
-with sharp serifs, narrow enough to be set very large. Hanken Grotesk for
-everything that is read or pressed, 17 px on phones and 18 px on larger screens.
-Four sizes: name, line, text, label. The names of his other languages are set in
-their own scripts, in Tiro Bangla, Tiro Devanagari Hindi and Gulzar, cut down to
-those few letters. All fonts are served from the site. While they load, stand-ins
-with the same average width keep the page from jumping.
+**Colour.** A white page by day, almost black at night. One grey for panels and one
+for second-rank text. Blue marks what has the focus and what is done. The sky
+behind the portrait returns once, behind the contact address. Every other colour
+belongs to a project or to his face. All text has a contrast of at least 4.5 to 1,
+in both themes and in every state of the demos.
 
-**Layout.** Every section ends in a **line**, 6 px thick, across the whole page.
-Pictures stand on it like things on a table, and so does he. Above each line is a
-**lane** free of text, as high as he is plus a little air. Sections share a
-skeleton, never a layout: the picture is right, left, below or beside, depending
-on what it has to show. Nothing scrolls sideways, down to 320 px. The keyboard
-runs off the side of a small screen on purpose, because a whole one would be too
-small to read.
+**Finish.** One family of round corners: 24 to 36 px for stages and panels, 20 for
+cards, 12 for things inside them, full circles for buttons. Everything you press is
+at least 44 px high, gives a little under the finger and shows a ring for the
+keyboard. Shadows only lift what really lies on top: a card, a panel, the header.
+The header is one small dark pill, a nod to the island of ALDREN. Text never ends
+in a lonely word or in half of a hyphenated one.
 
-**Stacking.** Backgrounds, then the character, then text and pictures (`.front`).
-A section may never create a stacking context, or he would vanish behind it.
-While a visitor holds him he is on top of everything, because he is in their
-hand. The moment they let go he is behind the text again.
+**Layout.** Every part has the same skeleton: a head, and a panel or stage under it.
+Beside the head is a **lane** free of text, as high as he is plus a little air, and
+the top edge of the panel is his floor. It is designed for a phone first. Nothing
+scrolls sideways, down to 320 px. A keyboard with 104 keys would be too small
+there, so phones get ten large keys, the ones the sample profile changes.
 
-**Motion.** Only he moves on his own, and every movement means something: he goes
-where the reader is. After three strolls on one line he settles down. With
-reduced motion he stands still, appears where he is needed without travelling,
-and still answers, and the portrait is a picture. He can be minimised or removed
-at any time (WCAG 2.2.2), and the choice is kept in the browser. Removing him
-also stops the portrait.
+**Demos.** Without JavaScript a stage is a readable picture and is marked `inert`.
+Its code loads when it is about to come into view, a few kilobytes each. Every one
+works with a mouse, a finger and a keyboard. Sideways drags belong to the demo, up
+and down still scrolls the page.
+
+**Stacking.** Backgrounds, then the character, then text and stages (`.front`). A
+part of the page may never create a stacking context, or he would vanish behind it.
+While a visitor holds him he is on top of everything, because he is in their hand.
+The moment they let go he is behind the text again.
+
+**Motion.** Every movement means something. A demo shows once what it does: the
+corners find the letter, a request goes through the checks, the morning passes.
+From one page to the next, the icon and the name of a project travel along. He goes
+where the reader is, and after three strolls in one place he settles down. With
+reduced motion nothing travels, he appears where he is needed and still answers,
+and the portrait is a picture. He can be minimised or removed at any time
+(WCAG 2.2.2), and the choice is kept in the browser. Removing him also stops the
+portrait.
 
 **Words.** Plain first person. Facts come from the CV and the repositories.
-Unfinished work is labelled as unfinished, and every featured project names a
-known limit. No slogans, no percentages, no stars.
+Unfinished work is labelled as unfinished, and every featured project names a known
+limit. No slogans, no percentages, no stars.
 
 ## The character
 
 He is an SVG with named parts, moved by a small pose system. `face.ts` is the
 head, `rig.ts` the body, `acting.ts` says what each state looks like, and
-`character.ts` decides what he does and where. The cover, the walking figure, the
+`character.ts` decides what he does and where. The portrait, the walking figure, the
 question panel and the header all use the same head. There is no image file, no
 library and no outside service.
 
@@ -168,6 +160,60 @@ the layout.
 answer written in advance, built from the same data files as the page. If
 nothing matches, it says so and points to contact. Nothing typed is sent
 anywhere.
+
+## Round two, for the record
+
+Version 2 started from a new portrait, measured from the photo. Version 3 keeps that
+portrait and the character, and replaces the page around them.
+
+### Three directions
+
+Thirty-two open typefaces were set in his real headline first, and only then was
+each direction built as a real page, by day, at night and on a phone.
+
+**A. The portrait.** The first screen is the cover of a magazine about one person. His name runs
+across the whole width, a large drawn portrait rises between the two words, and
+his projects are the cover lines. Libre Caslon Condensed for names, Hanken
+Grotesk for reading. Sky blue by day, the navy of his tie at night.
+
+**B. The poster.** Every section is a poster in one strong colour, with the project's name as large
+as the page and a screenshot laid over the letters. Anek Latin in its heaviest
+condensed cut. No portrait on the first screen.
+
+**C. The desktop.** The page is the screen of a computer, since that is where his software lives.
+Sections are windows, projects are icons in a dock, and he stands on the title
+bars. Stack Sans Notch on a lilac and blue ground.
+
+### Review
+
+The same three pages were compared from three points of view. A came out first in
+all of them, for different reasons.
+
+| | Why A and not B or C | What was wrong with A | Worth taking from B and C |
+|---|---|---|---|
+| **Hiring manager** | Only A says in plain words what all five projects are. | The first screen was so tall that a laptop showed no project at all. | B: large screenshots with nothing cropped. C: DOCO visible right at the start. |
+| **Designer** | Only A's typeface can carry the page without shouting. | Too many type sizes, shoulders cut like a sticker, and not yet a real cover. | B: the head breaking into the name. C: window edges as places to stand. |
+| **Frontend engineer** | Only A's idea survives long names and a 360 px phone. | "See the work" was below the fold at 1366 by 768, and the portrait and the figure made two of him. | B: one flat colour per project. C: a compact list of projects on phones. |
+
+### Decision: A, as a real cover
+
+It was changed before it was built, with the best parts of the other two:
+
+- **A cover, not a banner.** The name spans the page, his hair rises between the
+  two words (from B), and all five projects are in the first screen as links
+  (from C, on phones as a compact list).
+- **"See the work" is above the fold** at 1366 by 768, and the DOCO screenshot
+  follows right behind it.
+- **One of him at a time.** While the portrait is in view, the small figure stays
+  away. When the portrait has gone, he flies in.
+- **The portrait is alive.** It blinks, follows the pointer and speaks the
+  answers. The speech bubble beside his mouth is a real button.
+- **Each project shows its own kind of evidence.** DOCO its screens, ALDREN the
+  eight checks between a wish and a deleted file, KeyBoSho a keyboard you can
+  press, Frenmot a French sentence, Atmoxis its almanac page.
+
+B lost because its volume leaves nothing louder for what matters. C lost because a
+visitor first has to learn the desktop, and that costs the ten seconds.
 
 ## Round one, for the record
 

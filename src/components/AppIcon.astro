@@ -1,0 +1,85 @@
+---
+// The icons of the five main projects, redrawn as SVG from the files in their
+// repositories. Atmoxis has none, so it gets the sun from its own sky drawing.
+interface Props {
+  id: string;
+  size?: number;
+  class?: string;
+}
+const { id, size = 56, class: extra } = Astro.props;
+
+// DOCO's dotted D, on a grid of seven rows.
+const D = [
+  [0, 0], [1, 0], [2, 0], [3, 0], [0, 1], [0, 2], [4, 2], [0, 3], [4, 3], [0, 4], [4, 4], [0, 5], [4, 5], [0, 6], [1, 6], [2, 6], [3, 6],
+] as const;
+const rays = Array.from({ length: 12 }, (_, i) => {
+  const a = (i / 12) * Math.PI * 2;
+  const at = (r: number) => `${(256 + Math.cos(a) * r).toFixed(1)} ${(256 + Math.sin(a) * r).toFixed(1)}`;
+  return `M${at(124)}L${at(162)}`;
+}).join('');
+---
+
+<svg class:list={['app-icon', extra]} viewBox="0 0 512 512" width={size} height={size} aria-hidden="true">
+  {
+    id === 'doco' && (
+      <>
+        <rect width="512" height="512" fill="#0b0b0b" />
+        <g fill="#f2f0eb">
+          {D.map(([x, y]) => (
+            <circle cx={152 + x * 52} cy={100 + y * 52} r="20.5" />
+          ))}
+        </g>
+        <circle cx="360" cy="152" r="20.5" fill="#e5232b" />
+      </>
+    )
+  }
+  {
+    id === 'aldren' && (
+      <>
+        <rect width="512" height="512" fill="#101317" />
+        <circle cx="256" cy="256" r="126" fill="none" stroke="#3fe0ff" stroke-width="54" />
+        <circle cx="256" cy="256" r="41" fill="#c4f8ff" />
+      </>
+    )
+  }
+  {
+    id === 'keybosho' && (
+      <>
+        <rect width="512" height="512" fill="#1f62cc" />
+        <rect x="74" y="140" width="364" height="232" rx="30" fill="none" stroke="#fff" stroke-width="30" />
+        <g fill="#fff">
+          {[0, 1, 2, 3, 4].map((i) => [205, 253].map((y) => <rect x={128 + i * 57.5} y={y} width="28" height="28" rx="3" />))}
+          <rect x="176" y="302" width="160" height="28" rx="3" />
+        </g>
+      </>
+    )
+  }
+  {
+    id === 'frenmot' && (
+      <>
+        <rect width="512" height="512" fill="#22396f" />
+        <path d="M152 312H360A104 104 0 1 0 341 372" fill="none" stroke="#fbf8f1" stroke-width="50" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M238 146L286 94" stroke="#e5533d" stroke-width="44" stroke-linecap="round" />
+      </>
+    )
+  }
+  {
+    id === 'atmoxis' && (
+      <>
+        <rect width="512" height="512" fill="#f2eee5" />
+        <circle cx="256" cy="256" r="88" fill="#b83e0b" />
+        <path d={rays} stroke="#b83e0b" stroke-width="15" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .app-icon {
+    flex: none;
+    overflow: hidden;
+    border-radius: 23%;
+    /* A thin line inside, so a light icon has an edge on white. */
+    box-shadow: 0 0 0 1px var(--line);
+  }
+</style>

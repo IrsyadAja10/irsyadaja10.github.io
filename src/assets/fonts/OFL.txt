@@ -1,14 +1,25 @@
-Libre Caslon Condensed (caslon.woff2)
-Copyright 2020 The Libre Caslon Condensed Project Authors (https://github.com/ertekinno/libre-caslon-condensed)
+Google Sans Flex (sans.woff2)
+Copyright 2025 The Google Sans Flex Project Authors (https://github.com/googlefonts/googlesans-flex)
 
-Hanken Grotesk (hanken.woff2)
-Copyright 2021 The Hanken Grotesk Project Authors (https://github.com/marcologous/hanken-grotesk)
+Google Sans Code (mono.woff2)
+Copyright 2025 The Google Sans Code Project Authors (https://github.com/googlefonts/googlesans-code)
 
-Tiro Bangla (bangla.woff2) and Tiro Devanagari Hindi (hindi.woff2)
-Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo)
+Doto (doto.woff2)
+Copyright 2024 The Doto Project Authors (https://github.com/oliverlalan/Doto)
+
+Fraunces (fraunces.woff2)
+Copyright 2020 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+
+Newsreader (newsreader.woff2)
+Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
+
+Anek Bangla (bangla.woff2) and Anek Devanagari (hindi.woff2)
+Copyright 2021 The Anek Project Authors (https://github.com/EkType/Anek)
 
 Gulzar (urdu.woff2)
-Copyright 2021 The Gulzar Project Authors (http://github.com/googlefonts/gulzar/)
+Copyright 2021 The Gulzar Project Authors (https://github.com/googlefonts/gulzar)
+
+The files here are subsets: they hold only the letters this site needs.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

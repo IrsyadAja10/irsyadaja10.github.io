@@ -1,6 +1,6 @@
-// The keyboard drawing in the KeyBoSho section. Positions, in key widths, follow
-// KeyboardLayout.cs in its repository. The settings are the sample profile that
-// App.xaml.cs loads for its own screenshots.
+// The keyboard in the KeyBoSho section. Positions, in key widths, follow
+// KeyboardLayout.cs in its repository. The settings are the two sample profiles
+// that App.xaml.cs loads for its own screenshots.
 
 export const UNITS = { width: 22.5, height: 6.25 };
 
@@ -21,13 +21,15 @@ export interface Key {
   shortcut?: boolean;
   /** What the key does, in a sentence. */
   says: string;
+  /** What it does in the Gaming profile, where that profile changes it. */
+  gaming?: string;
 }
 
 const NORMAL = 'Not remapped. The key works normally.';
 
-const sample: Record<string, Pick<Key, 'does' | 'off' | 'shortcut' | 'says'>> = {
+const sample: Record<string, Pick<Key, 'does' | 'off' | 'shortcut' | 'says' | 'gaming'>> = {
   CapsLock: { does: 'Ctrl', says: 'Acts as Left Ctrl.' },
-  AltRight: { does: 'Ctrl+Shift +Esc', says: 'Sends Ctrl + Shift + Esc.' },
+  AltRight: { does: 'Tasks', says: 'Sends Ctrl + Shift + Esc, which opens the Task Manager.' },
   ContextMenu: { does: 'Off', off: true, says: 'Disabled. Pressing it does nothing.' },
   F9: { shortcut: true, says: 'Opens the calculator.' },
   KeyD: { shortcut: true, says: 'With Ctrl and Shift, it runs a macro that duplicates a line.' },
@@ -35,6 +37,7 @@ const sample: Record<string, Pick<Key, 'does' | 'off' | 'shortcut' | 'says'>> = 
   KeyJ: { shortcut: true, says: 'With Ctrl, it moves down.' },
   KeyK: { shortcut: true, says: 'With Ctrl, it moves up.' },
   KeyS: { shortcut: true, says: 'With Ctrl and Alt, it types an email signature.' },
+  MetaLeft: { says: 'Not remapped. The Gaming profile turns it off.', gaming: 'Disabled in the Gaming profile.' },
 };
 
 type Row = [code: string, text: string, width?: number, name?: string][];
@@ -97,3 +100,8 @@ export const board: Key[] = [
   ...row(15.25, 5.25, [['ArrowLeft', '←', 1, 'Left'], ['ArrowDown', '↓', 1, 'Down'], ['ArrowRight', '→', 1, 'Right']]),
   ...row(18.5, 5.25, [['Numpad0', '0', 2, 'Numpad 0'], ['NumpadDecimal', '.', 1, 'Numpad .']]),
 ];
+
+/** The keys the sample profile changes, for screens too small for a whole keyboard. */
+export const changed = ['CapsLock', 'AltRight', 'ContextMenu', 'F9', 'KeyD', 'KeyG', 'KeyJ', 'KeyK', 'KeyS', 'MetaLeft'].map(
+  (code) => board.find((k) => k.code === code)!,
+);

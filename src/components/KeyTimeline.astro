@@ -2,7 +2,7 @@
 // Why KeyBoSho records what it did on key-down. Follows RemapProcessor.cs.
 ---
 
-<figure class="front">
+<figure>
   <figcaption>You hold Caps Lock, which acts as Ctrl in one profile. Then the profile changes.</figcaption>
   <div class="lanes">
     <div class="profiles" aria-hidden="true">
@@ -11,7 +11,7 @@
     </div>
     <div class="lane">
       <p><b>Your finger</b> goes down on Caps Lock, and lets go later.</p>
-      <i class="bar finger"></i>
+      <i class="bar"></i>
     </div>
     <div class="lane">
       <p>
@@ -28,30 +28,40 @@
 </figure>
 
 <style>
+  figure {
+    margin-top: 24px;
+    padding: 20px 0 22px;
+    border-radius: var(--round-card);
+    background: var(--well);
+    overflow: hidden;
+  }
   figcaption {
-    margin-bottom: 18px;
     max-width: 44ch;
-    font-weight: 600;
+    margin-bottom: 18px;
+    padding-inline: 20px;
+    font-weight: 560;
+    line-height: 1.4;
   }
   .lanes {
     --change: 46%;
     --up: 72%;
+    --blue: light-dark(#1f62cc, #86b3ff);
+    --stuck: light-dark(#c2331f, #ff8d7c);
     position: relative;
-    border: 2px solid var(--ink);
-    border-radius: 6px;
-    overflow: hidden;
   }
   .profiles {
     display: grid;
     grid-template-columns: var(--change) 1fr;
-    font-size: var(--size-label);
-    font-weight: 600;
+    color: var(--soft);
+    font-size: var(--size-tiny);
+    font-weight: 500;
   }
   .profiles span {
-    padding: 8px 14px;
+    padding: 6px 20px;
+    white-space: nowrap;
   }
   .profiles span + span {
-    background: var(--sky);
+    padding-left: 12px;
   }
   /* The moment the profile changes. */
   .lanes::before {
@@ -60,39 +70,36 @@
     left: var(--change);
     top: 0;
     bottom: 0;
-    border-left: 2px dashed var(--ink);
+    border-left: 2px dashed light-dark(#a9b1bf, #525a69);
   }
   .lane {
     position: relative;
-    border-top: 1px solid var(--rule);
-    padding: 14px 0 20px;
+    padding-top: 16px;
   }
   .lane p {
     position: relative;
-    margin: 0 14px 12px;
     width: fit-content;
     max-width: 48ch;
-    background: var(--page);
-    font-size: 1rem;
+    margin: 0 20px 10px;
+    background: var(--well);
+    font-size: var(--size-small);
     line-height: 1.45;
-  }
-  .lane b {
-    font-weight: 600;
   }
   .bar {
     position: relative;
     display: block;
-    height: 20px;
-    margin-left: 14px;
-    width: calc(var(--up) - 14px);
+    width: calc(var(--up) - 20px);
+    height: 14px;
+    margin-left: 20px;
+    border-radius: 99px;
     background: var(--ink);
   }
   .stuck {
-    width: calc(100% - 14px);
-    background: repeating-linear-gradient(100deg, var(--ink) 0 9px, transparent 9px 15px);
+    width: calc(100% - 20px);
+    border-radius: 99px 0 0 99px;
+    background: linear-gradient(90deg, var(--blue) 0 72%, var(--stuck) 72%);
   }
   .undone {
-    background: var(--sky);
-    border: 2px solid var(--ink);
+    background: var(--blue);
   }
 </style>

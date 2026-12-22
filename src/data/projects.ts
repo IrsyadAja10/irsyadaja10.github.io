@@ -47,7 +47,7 @@ export const featured: Project[] = [
     id: 'doco',
     name: 'DOCO',
     line: "A home for the family’s paperwork, on your own server.",
-    short: 'The family’s paperwork, scanned and searchable',
+    short: 'The family’s papers, searchable',
     summary:
       'Photograph a letter with your phone. DOCO finds the edges of the page, flattens it, reads the text and files it by type, sender and date. Every word is searchable, and copies go to other disks and Google Drive as ordinary folders of PDFs.',
     stack: ['Python', 'FastAPI', 'SQLite', 'OpenCV', 'OCRmyPDF', 'React', 'TypeScript', 'Docker'],

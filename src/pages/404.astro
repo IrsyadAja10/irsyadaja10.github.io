@@ -1,27 +1,46 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 ---
 
 <Base title="Page not found" description="This page does not exist.">
-  <section class="band sky" aria-labelledby="title">
-    <div class="in">
-      <h1 id="title" class="name front" data-solid>Nothing here</h1>
-      <p class="line front" data-solid>The address may be old, or have a typo in it.</p>
-      <p class="links front clear" data-solid>
-        <a href="/">Start page</a>
-        <a href="/#work">Projects</a>
-        <a href="/#contact">Contact</a>
-      </p>
+  <section class="in" aria-labelledby="title">
+    <div class="head">
+      <h1 id="title" class="title front" data-solid>Nothing here. <span>The address may be old, or have a typo in it.</span></h1>
+      <div data-ledge></div>
     </div>
-    <div data-ledge></div>
+    <p class="panel-card ways" data-solid>
+      <a class="button solid" href="/">Start page <Icon name="arrow" size={18} class="go" /></a>
+      <a class="button" href="/#work">Projects</a>
+      <a class="button" href="/#contact">Contact</a>
+    </p>
   </section>
 </Base>
 
 <style>
-  .line {
-    margin-top: clamp(24px, 2.6vw, 38px);
+  section {
+    padding-block: 12vh 10vh;
   }
-  .links {
-    margin-top: 14px;
+  h1 {
+    font-size: clamp(2rem, 1.45rem + 2.4vw, 3.5rem);
+  }
+  .ways {
+    display: flex;
+    gap: 7px;
+    padding: 18px;
+  }
+  .ways .button {
+    flex: auto;
+    padding-inline: 8px;
+  }
+  @media (min-width: 720px) {
+    .ways {
+      gap: 8px;
+      padding: 24px;
+    }
+    .ways .button {
+      flex: none;
+      padding-inline: 20px;
+    }
   }
 </style>

@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
-import caslon from '../assets/fonts/caslon.woff2?url';
-import hanken from '../assets/fonts/hanken.woff2?url';
+import Icon from '../components/Icon.astro';
+import sans from '../assets/fonts/sans.woff2?url';
 import { contact, education, languages, profile } from '../data/profile';
 
 interface Props {
@@ -13,6 +13,8 @@ const pageTitle = title ? `${title}, by ${profile.name}` : profile.pageTitle;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/social.png', Astro.site);
 const isHome = Astro.url.pathname === '/';
+const isWork = Astro.url.pathname.startsWith('/work/');
+const name = profile.name.replace("'", '’');
 
 const nav = [
   ['Work', '/#work'],
@@ -44,10 +46,9 @@ const person = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href={caslon} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={hanken} as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#a6c6ec" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#23325f" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0c0f" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -71,44 +72,50 @@ const person = {
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class:list={{ home: isHome }}>
-      <div class="bar in">
-        <p class="corner">
-          <a class="who" href="/">{profile.name.replace("'", '’')}</a>{' '}
-          {isHome && <span class="dateline">{profile.dateline}</span>}
-        </p>
+    <header>
+      <div class="island">
+        <a class="me" href="/" aria-label={`${name}, start page`}>
+          <img src="/favicon.svg" alt="" width="36" height="36" />
+          <span>{name}</span>
+        </a>
         <nav aria-label="Main">
           <ul>
             {
               nav.map(([label, href]) => (
                 <li>
-                  <a href={href}>{label}</a>
+                  <a href={href} aria-current={isWork && label === 'Work' ? 'true' : undefined}>
+                    {label}
+                  </a>
                 </li>
               ))
             }
           </ul>
         </nav>
-        <div class="tools">
-          <button class="ask needs-js" type="button" data-ask>Ask me</button>
-          <span class="dock needs-js" data-dock></span>
-          <button class="theme needs-js" type="button" data-theme-toggle aria-label="Switch to dark theme">
-            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-              <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle>
-              <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"></path>
-            </svg>
-          </button>
-        </div>
+        <button class="ask needs-js" type="button" data-ask><Icon name="chat" size={18} /> Ask me</button>
+        <span class="dock" data-dock></span>
+        <button class="theme needs-js" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 8.2a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6ZM12 2.8v1.4M12 19.8v1.4M2.8 12h1.4M19.8 12h1.4M5.5 5.5l1 1M17.5 17.5l1 1M18.5 5.5l-1 1M6.5 17.5l-1 1" />
+            <path class="moon" fill="currentColor" d="M20 14.3A8.3 8.3 0 0 1 9.7 4a8.3 8.3 0 1 0 10.3 10.3Z" />
+          </svg>
+        </button>
       </div>
     </header>
-    <main id="main" tabindex="-1">
+    <main id="main">
       <slot />
     </main>
     <footer>
-      <div class="in">
-        <p class="front" data-solid>
+      <div class="in front" data-solid>
+        <p>
           Built with Astro. The portrait and the character are SVG, drawn for this site. There are no trackers and no
           cookies.
+        </p>
+        <p class="more">
+          <button class="needs-js" type="button" data-ask>Ask me a question</button>
           <button class="needs-js" type="button" data-character-restore hidden>Bring the character back</button>
+          <a href={contact.github.url}>GitHub</a>
+          <a href={contact.linkedin.url}>LinkedIn</a>
+          {contact.email && <a href={`mailto:${contact.email}`}>Email</a>}
         </p>
       </div>
     </footer>
@@ -119,172 +126,249 @@ const person = {
 </html>
 
 <style>
+  /* One small dark pill that stays at the top, like the one ALDREN shows on a screen. */
   header {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 20;
-    background: var(--sky);
+    display: flex;
+    justify-content: center;
+    padding: 10px 8px 0;
+    pointer-events: none;
+    view-transition-name: island;
   }
-  .bar {
-    display: grid;
-    grid-template-columns: 1fr auto;
+  .island {
+    --on: #f3f4f7;
+    --off: #b3bac6;
+    --raised: rgb(255 255 255 / 0.13);
+    display: flex;
     align-items: center;
-    column-gap: 14px;
-    padding-block: 6px;
+    max-width: 100%;
+    height: 52px;
+    padding: 6px;
+    border-radius: 99px;
+    background: light-dark(#0f1219, #1d2027);
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      0 10px 30px -12px var(--lift);
+    color: var(--on);
+    pointer-events: auto;
   }
-  .corner {
-    position: relative;
-    white-space: nowrap;
+  .island :focus-visible {
+    outline-color: #92b6ff;
+    outline-offset: 1px;
   }
-  .who {
-    display: inline-block;
-    padding-block: 9px;
-    font: 600 1.5rem/1.1 var(--serif);
-    letter-spacing: -0.01em;
+  .me {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: 10px;
+    border-radius: 99px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
     text-decoration: none;
   }
-  .dateline {
+  .me img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+  }
+  .me span,
+  .ask {
     display: none;
   }
   nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    position: relative;
   }
   nav ul {
     display: flex;
-    justify-content: space-between;
-    max-width: 19rem;
   }
   nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    text-decoration: none;
-    font-size: 1rem;
-    font-weight: 500;
-  }
-  nav a:hover,
-  .who:hover {
-    background: none;
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-  }
-  .tools {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 4px;
-    margin-right: -10px;
+    height: 40px;
+    padding-inline: clamp(7px, 2.6vw, 14px);
+    border-radius: 99px;
+    color: var(--off);
+    font-size: clamp(0.875rem, 0.7rem + 0.8vw, 0.9688rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    transition: color var(--quick);
   }
-  .ask {
-    min-height: 40px;
-    margin-right: 4px;
-    padding: 0 13px;
-    white-space: nowrap;
-    border: 2px solid var(--ink);
-    border-radius: 3px;
-    background: transparent;
-    font-size: 1rem;
-    font-weight: 600;
+  nav a[aria-current] {
+    color: var(--on);
   }
-  .ask:hover {
-    background: var(--ink);
-    color: var(--on-ink);
-  }
-  .dock {
-    display: contents;
+  /* Behind the link of the part you are reading. Placed by scripts/site.ts. */
+  nav :global(.here) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 40px;
+    border-radius: 99px;
+    background: var(--raised);
+    transition:
+      transform 0.45s var(--ease),
+      width 0.45s var(--ease),
+      opacity 0.2s;
   }
   .theme {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    background: none;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: var(--off);
+    transition:
+      background-color var(--quick),
+      color var(--quick);
   }
-
-  /* On the cover of a phone the name stands right below, so the links take its place. */
-  @media (max-width: 719px) {
-    .home .corner,
-    .home .ask {
+  .theme .moon {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .theme .sun {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .theme .moon {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .theme .sun {
       display: none;
     }
-    .home nav {
-      grid-column: 1;
-      grid-row: 1;
+    :global(:root:not([data-theme='light'])) .theme .moon {
+      display: block;
     }
   }
-  /* The narrowest phones need room for the small head beside the links. */
-  @media (max-width: 379px) {
-    .bar {
-      column-gap: 6px;
+  .dock {
+    display: contents;
+  }
+  @media (hover: hover) {
+    nav a:hover,
+    .theme:hover {
+      color: var(--on);
+    }
+    .theme:hover {
+      background: var(--raised);
+    }
+    .ask:hover {
+      background: #fff;
+    }
+  }
+  /* On a phone the pill is as wide as the panels below it, and the links share the room. */
+  @media (max-width: 479px) {
+    header {
+      padding-inline: clamp(8px, (100vw - 374px) * 99, var(--gutter));
+    }
+    .island {
+      width: 100%;
+      gap: 4px;
+    }
+    nav {
+      flex: 1;
+    }
+    nav li {
+      flex: auto;
     }
     nav a {
-      font-size: 0.9375rem;
+      justify-content: center;
+      padding-inline: 3px;
+    }
+    .theme {
+      width: 36px;
+    }
+  }
+  /* The head goes first when there is no room for everything. */
+  @media (max-width: 339px) {
+    .me {
+      display: none;
+    }
+    nav a {
+      font-size: 0.8125rem;
+    }
+  }
+  /* A phone has room for one head. The minimised character takes the place of the other. */
+  @media (max-width: 719px) {
+    :global(:root[data-character='min']) .me {
+      display: none;
     }
   }
   @media (min-width: 720px) {
     header {
-      position: sticky;
-      top: 0;
+      padding-top: 14px;
     }
-    .bar {
-      grid-template-columns: 1fr auto auto;
-      column-gap: clamp(20px, 2.6vw, 36px);
-      height: 72px;
-      padding-block: 0;
+    .island {
+      height: 56px;
+      padding: 8px;
+      gap: 6px;
     }
-    nav {
-      grid-column: 2;
-      grid-row: 1;
+    .me {
+      padding-right: 12px;
     }
-    nav ul {
-      max-width: none;
-      gap: clamp(18px, 2.4vw, 30px);
-    }
-    /* Until the cover has scrolled away, its big name makes this one superfluous. */
-    .home .who {
-      visibility: hidden;
-    }
-    .home .dateline {
+    .me span {
       display: block;
-      position: absolute;
-      inset: 0;
-      align-content: center;
-      font-size: 1rem;
-      font-weight: 500;
     }
-    .home.past .who {
-      visibility: visible;
+    .ask {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      height: 40px;
+      margin-left: 6px;
+      padding: 0 16px 0 13px;
+      border-radius: 99px;
+      background: var(--on);
+      color: #0f1219;
+      font-size: 0.9688rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition:
+        background-color var(--quick),
+        transform 0.3s var(--ease);
     }
-    .home.past .dateline {
-      visibility: hidden;
+    .ask:active {
+      transform: scale(0.96);
     }
   }
 
-  main:focus {
-    outline: none;
-  }
   footer {
-    padding-block: 26px 34px;
-  }
-  footer p {
-    max-width: 64ch;
-    font-size: var(--size-label);
+    padding-block: 40px 48px;
+    font-size: var(--size-small);
     color: var(--soft);
   }
-  footer button {
-    display: inline;
-    margin-left: 0.4em;
-    padding: 4px 0;
-    border: 0;
-    background: none;
-    color: var(--ink);
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.24em;
+  footer .in {
+    display: grid;
+    gap: 16px 48px;
   }
-  footer button[hidden] {
+  footer p:first-child {
+    max-width: 34rem;
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px clamp(12px, 4.2vw, 20px);
+  }
+  .more > * {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .more > [hidden] {
     display: none;
+  }
+  @media (hover: hover) {
+    .more > *:hover {
+      text-decoration: underline;
+    }
+  }
+  @media (min-width: 860px) {
+    footer .in {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
   }
 </style>

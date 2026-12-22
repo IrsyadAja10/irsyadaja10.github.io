@@ -2,10 +2,15 @@
 import { Image } from 'astro:assets';
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
-import Exchange from '../../components/Exchange.astro';
-import Keyboard from '../../components/Keyboard.astro';
+import AppIcon from '../../components/AppIcon.astro';
+import Icon from '../../components/Icon.astro';
 import KeyTimeline from '../../components/KeyTimeline.astro';
 import Shot from '../../components/Shot.astro';
+import Words from '../../components/Words.astro';
+import Aldren from '../../components/demos/Aldren.astro';
+import Doco from '../../components/demos/Doco.astro';
+import Frenmot from '../../components/demos/Frenmot.astro';
+import KeyBoSho from '../../components/demos/KeyBoSho.astro';
 import docoHome from '../../assets/doco-home.jpg';
 import docoHomePhone from '../../assets/doco-home-phone.jpg';
 import scanEdges from '../../assets/doco-scan-edges.jpg';
@@ -31,307 +36,337 @@ const { problem, built, decisions, limits } = p.study;
 ---
 
 <Base title={p.name} description={`${p.line} ${problem[0]}`}>
-  <article>
-    <div class="band sky opening">
-      <div class="in">
-        <h1 class:list={['front', { tail: /[gjpqy]/.test(p.name) }]} data-solid>{p.name}</h1>
-        <div class="facts">
-          <div class="front" data-solid>
-            <p class="line">{p.line}</p>
-            {p.status && <p class="tag">{p.status}</p>}
-          </div>
-          <dl class="front" data-solid>
-            <div>
-              <dt>Built with</dt>
-              <dd>{p.stack.join(', ')}</dd>
-            </div>
-            <div>
-              <dt>Code</dt>
-              <dd>
-                <a href={p.repo}>{p.repo.replace('https://', '').split('/').map((part, i) => <>{i > 0 && <>/<wbr /></>}{part}</>)}</a>
-              </dd>
-            </div>
-            {
-              p.live && (
-                <div>
-                  <dt>Live</dt>
-                  <dd>
-                    <a href={p.live}>{p.live.replace('https://', '')}</a>
-                  </dd>
-                </div>
-              )
-            }
-          </dl>
-        </div>
-
-        {
-          p.id === 'doco' && (
-            <div class="pictures doco front" data-solid>
-              <Shot src={docoHome} phone={docoHomePhone} alt="DOCO's home screen: a passport that expires in 24 days, and recently added documents with their type, sender and date." widths={[480, 800, 1280]} sizes="(min-width: 1000px) 720px, 90vw" eager />
-              <Image src={scanEdges} alt="A photographed water bill with its four corners marked in red." widths={[200, 390]} sizes="(min-width: 1000px) 200px, 44vw" />
-              <Image src={scanResult} alt="The same bill, flattened into an upright white page." widths={[200, 390]} sizes="(min-width: 1000px) 200px, 44vw" />
-            </div>
-          )
-        }
-        {p.id === 'aldren' && <div class="exchange clear"><Exchange /></div>}
-        {
-          p.id === 'keybosho' && (
-            <div class="keys">
-              <p class="front keyline" data-solid data-key-line>In this profile Caps Lock acts as Ctrl, and the Menu key does nothing.</p>
-              <div class="top" data-ledge />
-              <Keyboard />
-            </div>
-          )
-        }
-        {
-          p.id === 'frenmot' && (
-            <div class="pictures pair front" data-solid>
-              <Shot src={reader} phone={readerPhone} alt="Frenmot's reader: tapping préfère shows that it is a form of préférer." widths={[480, 800, 1280]} sizes="(min-width: 1000px) 600px, 90vw" eager />
-              <Shot src={verbs} phone={verbsPhone} alt="Frenmot's conjugation tables for the verb prendre." widths={[480, 800, 1280]} sizes="(min-width: 1000px) 600px, 90vw" />
-            </div>
-          )
-        }
-      </div>
-      {p.id !== 'keybosho' && <div data-ledge />}
-    </div>
-
-    <div class="band story">
-      <div class="in clear">
-        <section>
-          <h2 class="front" data-solid>The problem</h2>
-          <div class="front" data-solid>{problem.map((t) => <p>{t}</p>)}</div>
-        </section>
-        <section>
-          <h2 class="front" data-solid>What I built</h2>
-          <ul class="front" data-solid>{built.map((t) => <li>{t}</li>)}</ul>
-        </section>
-        {
-          decisions.map((d, i) => (
-            <section>
-              <h2 class="front" data-solid>
-                {i === 0 ? 'A decision' : 'Another decision'}
-              </h2>
-              <div>
-                <div class="front" data-solid>
-                  <h3>{d.title}</h3>
-                  {d.body.map((t) => (
-                    <p>{t}</p>
-                  ))}
-                </div>
-                {p.id === 'keybosho' && i === 0 && (
-                  <div class="diagram" data-solid>
-                    <KeyTimeline />
-                  </div>
-                )}
-              </div>
-            </section>
-          ))
-        }
-        <section>
-          <h2 class="front" data-solid>Known limits</h2>
-          <ul class="front" data-solid>{limits.map((t) => <li>{t}</li>)}</ul>
-        </section>
+  <article class="in">
+    <div class="head">
+      <div class="front" data-solid>
+        <a class="back" href={`/#${p.id}`}><Icon name="back" size={18} class="go" /> All projects</a>
+        <div class="icon" style={`view-transition-name:${p.id}-icon`}><AppIcon id={p.id} size={80} /></div>
+        <h1 class="title" style={`view-transition-name:${p.id}-title`}>{p.name}. <span>{p.line}</span></h1>
+        {p.status && <p class="status">{p.status}</p>}
       </div>
       <div data-ledge></div>
     </div>
-  </article>
 
-  <aside class="band tint next" aria-label="More">
-    <div class="in">
-      <p class="front" data-solid>Next project</p>
-      <p class="name front" data-solid><a href={`/work/${next.id}/`}>{next.name}</a></p>
-      <p class="line front" data-solid>{next.line}</p>
-      <p class="front links clear" data-solid>
-        <a href="/#work">All projects</a>
-        <a href="/#contact">Contact</a>
+    {p.id === 'doco' && <Doco />}
+    {p.id === 'aldren' && <Aldren />}
+    {p.id === 'keybosho' && <KeyBoSho />}
+    {p.id === 'frenmot' && <Frenmot />}
+
+    <div class="facts front" data-solid>
+      <ul class="tags" aria-label="Built with">
+        {p.stack.map((s) => <li>{s}</li>)}
+      </ul>
+      <p class="links">
+        {
+          p.live && (
+            <a class="button solid small" href={p.live}>
+              Open app <Icon name="out" size={17} class="out" />
+            </a>
+          )
+        }
+        <a class:list={['button', 'small', !p.live && 'solid']} href={p.repo}><Icon name="github" size={17} /> Code on GitHub</a>
       </p>
     </div>
-    <div data-ledge></div>
+
+    <div class="story front" data-solid>
+      <section>
+        <h2>The problem</h2>
+        <div class="lead">{problem.map((t) => <p>{t}</p>)}</div>
+      </section>
+      <section>
+        <h2>What I built</h2>
+        <ul class="built">
+          {built.map((t) => <li><Icon name="check" size={20} /> <span>{t}</span></li>)}
+        </ul>
+      </section>
+      {
+        p.id === 'doco' && (
+          <figure class="panel-card shots doco">
+            <Shot src={docoHome} phone={docoHomePhone} alt="DOCO's home screen: a passport that expires in 24 days, and recently added documents with their type, sender and date." widths={[480, 800, 1280]} sizes="(min-width: 860px) 640px, 88vw" />
+            <Image src={scanEdges} alt="A photographed water bill with its four corners marked in red." widths={[200, 390]} sizes="(min-width: 860px) 200px, 42vw" />
+            <Image src={scanResult} alt="The same bill, flattened into an upright white page." widths={[200, 390]} sizes="(min-width: 860px) 200px, 42vw" />
+            <figcaption>The app itself: the home screen, a photo with its corners found, and the finished scan.</figcaption>
+          </figure>
+        )
+      }
+      {
+        p.id === 'frenmot' && (
+          <figure class="panel-card shots pair">
+            <Shot src={reader} phone={readerPhone} alt="Frenmot's reader: tapping préfère shows that it is a form of préférer." widths={[480, 800, 1280]} sizes="(min-width: 860px) 540px, 88vw" />
+            <Shot src={verbs} phone={verbsPhone} alt="Frenmot's conjugation tables for the verb prendre." widths={[480, 800, 1280]} sizes="(min-width: 860px) 540px, 88vw" />
+            <figcaption>The app itself: the reader, and the tables for the verb “prendre”.</figcaption>
+          </figure>
+        )
+      }
+      <section>
+        <h2>Two decisions</h2>
+        <div class="decisions">
+          {
+            decisions.map((d, i) => (
+              <div>
+                <h3><Words text={d.title} /></h3>
+                {d.body.map((t) => (
+                  <p>{t}</p>
+                ))}
+                {p.id === 'keybosho' && i === 0 && <KeyTimeline />}
+              </div>
+            ))
+          }
+        </div>
+      </section>
+      <section>
+        <h2>Known limits</h2>
+        <ul class="limits">{limits.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    </div>
+  </article>
+
+  <aside class="part in" aria-label="Next project">
+    <div class="head">
+      <p class="front title" data-solid>Next project</p>
+      <div data-ledge></div>
+    </div>
+    <a class="panel-card next" href={`/work/${next.id}/`} data-solid>
+      <AppIcon id={next.id} size={72} />
+      <span>
+        <b>{next.name}</b> {next.line}
+      </span>
+      <Icon name="arrow" size={26} class="go" />
+    </a>
   </aside>
 </Base>
 
 <script>
-  import '../../scripts/keyboard';
+  import '../../scripts/demos';
 </script>
 
 <style>
-  .opening {
-    padding-top: clamp(20px, 3vw, 44px);
+  .head {
+    padding-top: 18px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    margin-left: -3px;
+    color: var(--soft);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--quick);
+  }
+  .back :global(svg) {
+    transition: transform 0.3s var(--ease);
+  }
+  .icon {
+    width: fit-content;
+    margin-top: 14px;
+  }
+  .icon :global(svg) {
+    width: 64px;
+    height: 64px;
   }
   h1 {
-    font-size: clamp(4.5rem, 22vw, min(var(--measure) * 0.17, 14.5rem));
-    line-height: 0.92;
-    letter-spacing: -0.025em;
+    margin-top: 18px;
+    font-size: clamp(2rem, 1.45rem + 2.4vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.036em;
   }
-  /* A letter that reaches below the line needs room. */
-  .tail {
-    padding-bottom: 0.14em;
+  .status {
+    margin-top: 14px;
   }
+
   .facts {
-    display: grid;
-    gap: 24px 64px;
-    margin-top: clamp(16px, 2.4vw, 32px);
-    margin-bottom: clamp(32px, 4vw, 56px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px 40px;
+    margin-top: 20px;
   }
-  .facts .line {
-    max-width: 17em;
-  }
-  .tag {
-    margin-top: 12px;
-  }
-  dl {
-    display: grid;
-    align-content: start;
-    gap: 10px;
-    font-size: 1rem;
-    line-height: 1.5;
-  }
-  dl div {
-    display: grid;
-    grid-template-columns: 6.4rem minmax(0, 1fr);
-    gap: 12px;
-  }
-  dt {
-    font-weight: 600;
-  }
-  dd {
-    overflow-wrap: anywhere;
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
-  .pictures {
+  .story {
     display: grid;
-    gap: 16px;
-    margin-bottom: var(--lane);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+    margin-top: 64px;
   }
-  .pictures :global(img) {
-    width: 100%;
-    border: 2px solid var(--ink);
-    border-radius: 8px;
-  }
-  .doco {
-    grid-template-columns: 1fr 1fr;
-  }
-  .doco > :global(:first-child) {
-    grid-column: 1 / -1;
-  }
-  .keyline {
-    max-width: 24em;
-    min-height: 3em;
-    font-size: 1.25rem;
-    font-weight: 500;
-  }
-  .top {
-    height: var(--lane);
-  }
-
   .story section {
     display: grid;
-    gap: 14px 64px;
-    padding-block: 34px;
-    border-top: 1px solid var(--rule);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
   }
-  .story section:first-child {
+  h2 {
+    font-size: 1.5rem;
+    letter-spacing: -0.028em;
+  }
+  .story p,
+  .limits li {
+    max-width: 40rem;
+  }
+  .lead p + p {
+    margin-top: 14px;
+  }
+  .built {
+    display: grid;
+    gap: 14px;
+    max-width: 42rem;
+  }
+  .built li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
+  }
+  .built :global(svg) {
+    margin-top: 3px;
+    color: var(--accent);
+    stroke-width: 2.4;
+  }
+  .decisions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  h3 {
+    margin-bottom: 8px;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+  .decisions p + p {
+    margin-top: 12px;
+  }
+  .limits li {
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .limits li:first-child {
     padding-top: 0;
     border-top: 0;
   }
-  .story section:last-child {
+  .limits li:last-child {
     padding-bottom: 0;
   }
-  h2 {
-    font-size: clamp(2rem, 1.7rem + 1vw, 2.5rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
+
+  .shots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 12px;
+    padding: 12px;
   }
-  h3 {
-    margin-bottom: 10px;
-    font-family: var(--sans);
-    font-size: 1.3125rem;
-    font-weight: 600;
-    line-height: 1.3;
+  .shots :global(img) {
+    width: 100%;
+    border-radius: calc(var(--round-stage) - 10px);
+    box-shadow: 0 0 0 1px var(--line);
   }
-  .story p,
-  .story li {
-    max-width: 64ch;
+  .shots > :global(picture),
+  figcaption {
+    grid-column: 1 / -1;
   }
-  .story p + p {
-    margin-top: 14px;
-  }
-  .story li {
-    padding-left: 22px;
-    position: relative;
-  }
-  .story li + li {
-    margin-top: 10px;
-  }
-  /* A short line, like the one under every section. */
-  .story li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.72em;
-    width: 11px;
-    border-top: 3px solid var(--edge);
-  }
-  .diagram {
-    max-width: 720px;
-    margin-top: 28px;
+  figcaption {
+    padding: 2px 8px 4px;
+    color: var(--soft);
+    font-size: var(--size-small);
   }
 
-  .next .name {
-    margin-top: 6px;
+  .next {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    font-size: var(--size-lead);
+    line-height: 1.35;
+    color: var(--soft);
+    text-decoration: none;
+    transition: background-color var(--quick);
   }
-  .next .name a {
-    text-decoration-thickness: 3px;
-    text-underline-offset: 0.14em;
+  .next > :global(.app-icon) {
+    width: 60px;
+    height: 60px;
   }
-  .next .line {
-    margin-top: 28px;
+  .next b {
+    display: block;
+    color: var(--ink);
   }
-  .links {
-    margin-top: 12px;
+  .next > :global(.go) {
+    color: var(--ink);
+    transition: transform 0.3s var(--ease);
+  }
+  .next .title {
+    color: var(--ink);
+  }
+  @media (hover: hover) {
+    .back:hover {
+      color: var(--ink);
+    }
+    .back:hover :global(svg) {
+      transform: translateX(-3px);
+    }
+    .next:hover {
+      background: var(--well-2);
+    }
+    .next:hover :global(.go) {
+      transform: translateX(5px);
+    }
   }
 
-  @media (min-width: 1000px) {
+  @media (min-width: 860px) {
+    .icon :global(svg) {
+      width: 80px;
+      height: 80px;
+    }
+    h1 {
+      margin-top: 24px;
+    }
     .facts {
-      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      margin-top: 28px;
     }
-    .facts dl {
-      padding-top: 8px;
-    }
-    /* The pictures stand on the line and leave him a place beside them. */
-    .pictures {
-      margin-bottom: 0;
-      margin-right: 130px;
-      align-items: end;
-      gap: 24px;
-    }
-    .pictures :global(img) {
-      border-bottom: 0;
-      border-radius: 8px 8px 0 0;
-    }
-    .doco {
-      grid-template-columns: minmax(0, 1fr) 200px 200px;
-    }
-    .doco > :global(:first-child) {
-      grid-column: auto;
-    }
-    .pair {
-      grid-template-columns: 1fr 1fr;
-    }
-    /* Just above the keys, on the left. He walks along the rest of the row. */
-    .keys {
-      position: relative;
-    }
-    .keyline {
-      position: absolute;
-      left: 0;
-      top: calc(var(--lane) - 14px);
-      transform: translateY(-100%);
-      min-height: 0;
+    .story {
+      gap: 88px;
+      margin-top: 104px;
     }
     .story section {
       grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-      padding-block: 44px;
+      gap: 48px;
+    }
+    h2 {
+      font-size: 1.75rem;
+    }
+    .lead {
+      margin-top: 2px;
+    }
+    .built,
+    .decisions,
+    .limits {
+      margin-top: 5px;
+    }
+    .decisions {
+      gap: 52px;
+    }
+    .shots {
+      gap: 18px;
+      padding: 18px;
+    }
+    /* The widths follow the shapes of the pictures, so that all three are as high. */
+    .doco {
+      grid-template-columns: 1.6fr 0.4621fr 0.4621fr;
+    }
+    .shots > :global(picture) {
+      grid-column: auto;
+    }
+    .next {
+      gap: 24px;
+      padding: 28px 36px 28px 28px;
+    }
+    .next > :global(.app-icon) {
+      width: 72px;
+      height: 72px;
     }
   }
 </style>

@@ -1,0 +1,508 @@
+---
+// ALDREN in small: ask for something, and watch the gateway check it before
+// anything runs. Without JavaScript it shows one request that has finished.
+import { requests, steps, TIMEOUT } from '../../data/aldren';
+import Icon from '../Icon.astro';
+---
+
+<div class="stage night" data-demo="aldren" inert role="group" aria-label="Try ALDREN: ask for something and see how it is checked">
+  <div class="desktop">
+    <div class="pill" data-pill>
+      <p class="line" data-line role="status">
+        <span class="mark" data-mark aria-hidden="true"></span>
+        <span data-text>{requests[0]!.reply}</span>
+      </p>
+      <div class="confirm" data-confirm role="group" aria-label="Allow this?" hidden>
+        <p class="allow">
+          <Icon name="shield" size={20} /> <b>Allow this?</b> <span data-tier>Can’t be undone</span>
+        </p>
+        <p class="what" data-what></p>
+        <p class="answer">
+          <span data-left>Answers No by itself in {TIMEOUT} s</span>
+          <button type="button" data-no>No</button>
+          <button type="button" data-yes class="yes">Yes</button>
+        </p>
+        <i class="timer" data-timer></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="asks needs-js">
+    <p class="label">Ask for something</p>
+    <ul>
+      {
+        requests.map((r, i) => (
+          <li>
+            <button type="button" data-ask-for={i} aria-pressed="false">
+              {r.say}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+    <label class="switch">
+      <span>Let it change files</span>
+      <input type="checkbox" role="switch" checked data-permission />
+      <i></i>
+    </label>
+  </div>
+
+  <div class="gateway">
+    <p class="label">The model only proposes. Ordinary code decides.</p>
+    <ol data-steps>
+      {
+        steps.map((s) => (
+          <li data-step={s.id} data-state="done">
+            <i class="dot" aria-hidden="true">
+              <Icon name="check" size={13} class="yes" />
+              <Icon name="close" size={13} class="no" />
+            </i>
+            <span>{s.text}</span> <code data-note>{s.note}</code>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <div class="log">
+    <p class="label">Audit log</p>
+    <ul data-log aria-live="off">
+      <li><span>delete_file</span> <span>Destructive</span> <span>started</span></li>
+      <li><span>delete_file</span> <span>Destructive</span> <span>Succeeded, confirmed</span></li>
+    </ul>
+  </div>
+</div>
+
+<style>
+  .stage {
+    --brand: linear-gradient(135deg, #40dcff, #5c8dff);
+    --cyan: #58dcfb;
+    --tile: rgb(255 255 255 / 0.055);
+    --tile-2: rgb(255 255 255 / 0.1);
+    --hair: rgb(255 255 255 / 0.1);
+    --text: #f3f4f7;
+    --muted: #a3abb9;
+    --pad: 16px;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 26px;
+    padding: 16px var(--pad) 20px;
+    border-radius: var(--round-stage);
+    background: #0f1318;
+    box-shadow: inset 0 0 0 1px var(--hair);
+    color: var(--text);
+    overflow: clip;
+  }
+  .label {
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  /* The island ALDREN shows at the top of the screen. */
+  .desktop {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    height: 50px;
+  }
+  .pill {
+    position: absolute;
+    top: 0;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 25px;
+    background: #07080a;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.17),
+      0 18px 50px -12px #000;
+    font-family: 'Segoe UI Variable Text', 'Segoe UI', var(--sans);
+  }
+  .line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: max-content;
+    max-width: 100%;
+    min-height: 50px;
+    padding: 12px 22px 12px 16px;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .line[hidden],
+  .confirm[hidden] {
+    display: none;
+  }
+  .mark {
+    position: relative;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--brand);
+  }
+  .mark::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 4.5px solid #07080a;
+    border-radius: 50%;
+    background: #d6faff;
+  }
+  /* The ring turns while it works. */
+  .mark:global(.busy) {
+    background: conic-gradient(#40dcff, #5c8dff 60%, transparent 62%);
+    animation: turn 0.9s linear infinite;
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  /* On a phone the question is as wide as the list of requests, and it ends in the
+     gap between two of them. */
+  .confirm {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: calc(var(--measure) - 2 * var(--pad));
+    min-height: 206px;
+    padding: 13px 18px 16px;
+  }
+  .allow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .allow > :global(svg) {
+    color: var(--cyan);
+  }
+  .allow span {
+    margin-left: auto;
+    padding: 3px 11px 4px;
+    border-radius: 99px;
+    background: rgb(255 99 99 / 0.3);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+  .what {
+    margin-block: 8px 10px;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .answer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 9px 8px;
+    margin-top: auto;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+  .answer span {
+    grid-column: 1 / -1;
+    font-variant-numeric: tabular-nums;
+  }
+  .answer button {
+    min-width: 76px;
+    min-height: 44px;
+    border-radius: 99px;
+    background: rgb(255 255 255 / 0.13);
+    color: var(--text);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition:
+      background-color var(--quick),
+      transform 0.3s var(--ease);
+  }
+  .answer button:active {
+    transform: scale(0.95);
+  }
+  .answer .yes {
+    background: var(--brand);
+    color: #06121a;
+    font-weight: 600;
+  }
+  .timer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--brand);
+    transform-origin: 0 0;
+  }
+  /* With more room it becomes one flat bar that covers nothing. */
+  @media (min-width: 700px) {
+    .desktop {
+      height: 94px;
+    }
+    .confirm {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 5px 8px;
+      width: min(840px, var(--measure) - 2 * var(--pad));
+      min-height: 0;
+      padding: 17px 18px 19px 20px;
+    }
+    .allow span {
+      margin-left: 3px;
+    }
+    .what {
+      grid-area: 2 / 1 / auto / span 2;
+      margin: 0;
+    }
+    .answer {
+      display: contents;
+    }
+    .answer span {
+      grid-area: 1 / 2;
+      justify-self: end;
+      margin-right: 18px;
+    }
+    .answer button {
+      grid-row: 1 / span 2;
+    }
+  }
+  .timer:global(.runs) {
+    animation: run-out 60s linear forwards;
+  }
+  @keyframes run-out {
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  .asks ul {
+    display: grid;
+    gap: 6px;
+  }
+  .asks button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 16px;
+    border-radius: 14px;
+    background: var(--tile);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: left;
+    transition:
+      background-color var(--quick),
+      box-shadow var(--quick),
+      transform 0.3s var(--ease);
+  }
+  .asks button:active {
+    transform: scale(0.98);
+  }
+  .asks button[aria-pressed='true'] {
+    background: var(--tile-2);
+    box-shadow: inset 0 0 0 1.5px var(--cyan);
+  }
+  .switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 10px;
+    padding-inline: 16px 6px;
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+  .switch input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .switch i {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    border-radius: 99px;
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--muted);
+    transition:
+      background-color var(--quick),
+      box-shadow var(--quick);
+  }
+  .switch i::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition:
+      transform 0.3s var(--ease),
+      background-color var(--quick);
+  }
+  .switch input:checked + i {
+    background: var(--cyan);
+    box-shadow: none;
+  }
+  .switch input:checked + i::after {
+    background: #06121a;
+    transform: translateX(20px) scale(1.15);
+  }
+  .switch input:focus-visible + i {
+    outline: 2.5px solid #fff;
+    outline-offset: 2.5px;
+  }
+
+  .gateway li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    padding-block: 6px;
+    border-top: 1px solid var(--hair);
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    transition: color 0.25s;
+  }
+  .gateway li:first-child {
+    border-top: 0;
+  }
+  .dot {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.28);
+    color: #06121a;
+    transition: background-color 0.2s;
+  }
+  .dot :global(svg) {
+    display: none;
+    stroke-width: 3.2;
+  }
+  li[data-state='done'] .dot {
+    background: var(--cyan);
+    box-shadow: none;
+  }
+  li[data-state='done'] .dot :global(.yes) {
+    display: block;
+    animation: pop 0.35s var(--ease);
+  }
+  li[data-state='stop'] .dot {
+    background: #ff7a70;
+    box-shadow: none;
+  }
+  li[data-state='stop'] .dot :global(.no) {
+    display: block;
+    animation: pop 0.35s var(--ease);
+  }
+  li[data-state='now'] .dot {
+    box-shadow: none;
+    background: conic-gradient(var(--cyan) 30%, rgb(255 255 255 / 0.16) 0);
+    mask: radial-gradient(circle, transparent 7.5px, #000 8px);
+    animation: turn 0.8s linear infinite;
+  }
+  li[data-state='wait'],
+  li[data-state='skip'] {
+    color: var(--muted);
+  }
+  li[data-state='skip'] .dot {
+    box-shadow: none;
+  }
+  li[data-state='skip'] .dot::before {
+    content: '';
+    width: 9px;
+    height: 1.5px;
+    background: currentColor;
+    color: rgb(255 255 255 / 0.4);
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.3);
+    }
+  }
+  code {
+    font: 400 0.8125rem/1.3 var(--mono);
+    letter-spacing: -0.01em;
+    color: var(--muted);
+    text-align: right;
+  }
+  li[data-state='stop'] code {
+    color: #ff9d95;
+  }
+
+  .log ul {
+    min-height: 3.3rem;
+    font: 400 0.8125rem/1.65 var(--mono);
+    letter-spacing: -0.02em;
+    color: var(--muted);
+  }
+  .log :global(li) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1ch;
+  }
+  .log :global(li.fresh) {
+    animation: line 0.4s var(--ease);
+  }
+  .log :global(b) {
+    font-weight: 400;
+    color: var(--text);
+  }
+  @keyframes line {
+    from {
+      transform: translateY(6px);
+      opacity: 0;
+    }
+  }
+  @media (hover: hover) {
+    .asks button:hover {
+      background: var(--tile-2);
+    }
+    .answer button:hover {
+      background: rgb(255 255 255 / 0.2);
+    }
+    .answer .yes:hover {
+      background: linear-gradient(135deg, #7de8ff, #84a9ff);
+    }
+  }
+
+  @media (min-width: 860px) {
+    .stage {
+      --pad: clamp(28px, 3.6vw, 48px);
+      grid-template: 'top top' auto 'asks gateway' auto 'log gateway' 1fr / minmax(0, 4fr) minmax(0, 6fr);
+      gap: 40px clamp(36px, 5vw, 72px);
+      padding: 28px var(--pad) 40px;
+    }
+    .desktop {
+      grid-area: top;
+      height: 80px;
+    }
+    .asks {
+      grid-area: asks;
+    }
+    .gateway {
+      grid-area: gateway;
+    }
+    .log {
+      grid-area: log;
+      align-self: end;
+    }
+    .line {
+      font-size: 1rem;
+    }
+    .gateway li {
+      min-height: 47px;
+      font-size: 1rem;
+    }
+  }
+</style>

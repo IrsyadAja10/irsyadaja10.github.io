@@ -1,0 +1,15 @@
+---
+// Text whose hyphenated words stay in one piece, so that no line ends in "self-".
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split(/(\S*\w-\w\S*)/);
+---
+
+{parts.map((part, i) => (i % 2 ? <span class="whole">{part}</span> : part))}
+
+<style>
+  .whole {
+    white-space: nowrap;
+  }
+</style>

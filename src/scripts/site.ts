@@ -24,7 +24,7 @@ const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : syste
 function showTheme() {
   toggle?.setAttribute('aria-label', isDark() ? 'Switch to light theme' : 'Switch to dark theme');
   if (!root.dataset.theme) return;
-  const color = getComputedStyle(document.querySelector('header')!).backgroundColor;
+  const color = getComputedStyle(document.body).backgroundColor;
   for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) meta.content = color;
 }
 
@@ -43,13 +43,70 @@ showTheme();
 
 // Header --------------------------------------------------------------------
 
-// On the home page the name appears in the header once the big one has gone.
-const masthead = document.querySelector('[data-masthead]');
-if (masthead) {
-  const header = document.querySelector('header')!;
-  new IntersectionObserver(([entry]) => header.classList.toggle('past', !entry!.isIntersecting), {
-    rootMargin: '-72px 0px 0px',
-  }).observe(masthead);
+// A light patch in the header sits behind the link of the part you are reading.
+const links = [...document.querySelectorAll<HTMLAnchorElement>('header nav a')];
+const bar = links[0]?.closest('nav');
+if (bar) {
+  const here = document.createElement('i');
+  here.className = 'here';
+  here.setAttribute('aria-hidden', 'true');
+  here.style.opacity = '0';
+  bar.prepend(here);
+  let current: HTMLAnchorElement | undefined;
+
+  const show = (link: HTMLAnchorElement | undefined, moved = false) => {
+    if (link === current && !moved) return;
+    // On its first appearance it does not slide in from the side.
+    here.style.transition = current && !moved ? '' : 'opacity 0.2s';
+    current = link;
+    for (const l of links) {
+      if (l === link) l.setAttribute('aria-current', 'true');
+      else l.removeAttribute('aria-current');
+    }
+    here.style.opacity = link ? '1' : '0';
+    if (!link) return;
+    here.style.width = `${link.offsetWidth}px`;
+    here.style.transform = `translateX(${link.offsetLeft}px)`;
+  };
+
+  const parts = links.flatMap((link) => {
+    const part = document.getElementById(link.hash.slice(1));
+    return part ? [{ link, part }] : [];
+  });
+  const find = () => {
+    const line = innerHeight * 0.4;
+    show(parts.filter(({ part }) => part.getBoundingClientRect().top < line).pop()?.link);
+  };
+  if (parts.length) {
+    let waiting = 0;
+    addEventListener('scroll', () => (waiting ||= requestAnimationFrame(() => ((waiting = 0), find()))), { passive: true });
+    find();
+  } else {
+    show(links.find((l) => l.hasAttribute('aria-current')));
+  }
+  new ResizeObserver(() => show(current, true)).observe(bar);
+}
+
+// Copying the email address --------------------------------------------------
+
+for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+  let timer = 0;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+      button.classList.add('done');
+      button.querySelector('[data-copy-text]')!.textContent = 'Copied';
+    } catch {
+      // Not allowed here: open the mail program instead.
+      location.href = `mailto:${button.dataset.copy}`;
+      return;
+    }
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      button.classList.remove('done');
+      button.querySelector('[data-copy-text]')!.textContent = 'Copy';
+    }, 1800);
+  });
 }
 
 // Character -----------------------------------------------------------------

@@ -1,602 +1,578 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Cover from '../components/Cover.astro';
-import ProjectText from '../components/ProjectText.astro';
-import Exchange from '../components/Exchange.astro';
-import Keyboard from '../components/Keyboard.astro';
-import Shot from '../components/Shot.astro';
-import docoHome from '../assets/doco-home.jpg';
-import docoHomePhone from '../assets/doco-home-phone.jpg';
-import scanEdges from '../assets/doco-scan-edges.jpg';
-import scanResult from '../assets/doco-scan-result.jpg';
-import reader from '../assets/frenmot-reader.png';
-import readerPhone from '../assets/frenmot-reader-phone.png';
-import weather from '../assets/atmoxis-now.png';
-import weatherPhone from '../assets/atmoxis-sky.png';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import Project from '../components/Project.astro';
+import ProjectIcon from '../components/ProjectIcon.astro';
+import Words from '../components/Words.astro';
+import Aldren from '../components/demos/Aldren.astro';
+import Atmoxis from '../components/demos/Atmoxis.astro';
+import Doco from '../components/demos/Doco.astro';
+import Frenmot from '../components/demos/Frenmot.astro';
+import KeyBoSho from '../components/demos/KeyBoSho.astro';
 import { availability, contact, education, experience, languages } from '../data/profile';
 import { more, projectById, projectHref } from '../data/projects';
 import { skillGroups } from '../data/skills';
 
-const doco = projectById('doco');
-const aldren = projectById('aldren');
-const keybosho = projectById('keybosho');
-const frenmot = projectById('frenmot');
-const atmoxis = projectById('atmoxis');
+const [account, host] = contact.email.split('@');
 ---
 
 <Base>
-  <Cover />
+  <Hero />
 
   <div id="work">
-    <section id="doco" class="band project" aria-labelledby="doco-title">
-      <div class="in side">
-        <ProjectText project={doco} />
-        <div class="art doco front" data-solid>
-          <Shot src={docoHome} phone={docoHomePhone} alt="DOCO's home screen: a passport that expires in 24 days, and recently added documents with their type, sender and date." widths={[480, 800, 1280]} sizes="(min-width: 1000px) 760px, 90vw" />
-        </div>
-        <div class="scans front" data-solid>
-          <Image src={scanEdges} alt="A photo of a water bill on a table. DOCO has marked its four corners in red." widths={[200, 390]} sizes="(min-width: 1000px) 230px, 36vw" />
-          <Image src={scanResult} alt="The same bill, flattened into an upright white page." widths={[200, 390]} sizes="(min-width: 1000px) 230px, 36vw" />
-        </div>
-      </div>
-      <div data-ledge></div>
-    </section>
+    <Project project={projectById('doco')}><Doco /></Project>
+    <Project project={projectById('aldren')}><Aldren /></Project>
+    <Project project={projectById('keybosho')}><KeyBoSho /></Project>
+    <Project project={projectById('frenmot')}><Frenmot /></Project>
+    <Project project={projectById('atmoxis')}><Atmoxis /></Project>
 
-    <section id="aldren" class="band project night" aria-labelledby="aldren-title">
-      <div class="in across">
-        <ProjectText project={aldren} />
-        <div class="art clear"><Exchange /></div>
+    <section id="more" class="part in" aria-labelledby="more-title">
+      <div class="head">
+        <h2 class="title front" id="more-title" data-solid>More work. <span>Seven smaller projects.</span></h2>
+        <div data-ledge></div>
       </div>
-      <div data-ledge></div>
-    </section>
-
-    <section id="keybosho" class="band project sky" aria-labelledby="keybosho-title">
-      <div class="in across">
-        <ProjectText project={keybosho} />
-        <div class="art">
-          <p class="front keyline" data-solid data-key-line>
-            In this profile Caps Lock acts as Ctrl, and the Menu key does nothing.
-          </p>
-          <div class="top" data-ledge></div>
-          <Keyboard />
-        </div>
-      </div>
-    </section>
-
-    <section id="frenmot" class="band project" aria-labelledby="frenmot-title">
-      <div class="in side under">
-        <ProjectText project={frenmot} />
-        <div class="art">
-          <figure class="sentence front" data-solid>
-            <blockquote lang="fr">Ma sœur <mark>préfère</mark> les fraises, mais elles étaient trop chères.</blockquote>
-            <figcaption>Tap <b lang="fr">préfère</b>, and Frenmot answers: form of <b lang="fr">préférer</b>, présent, je and il/elle.</figcaption>
-          </figure>
-          <div class="front" data-solid>
-          <Shot src={reader} phone={readerPhone} alt="Frenmot's reader with a French text. Tapping préfère shows that it is a form of préférer, with a button to add the verb." widths={[480, 800, 1280]} sizes="(min-width: 1000px) 760px, 90vw" />
-          </div>
-        </div>
-      </div>
-      <div data-ledge></div>
-    </section>
-
-    <section id="atmoxis" class="band project tint" aria-labelledby="atmoxis-title">
-      <div class="in side under flipped">
-        <ProjectText project={atmoxis} />
-        <div class="art front" data-solid>
-          <div class="perch" data-ledge></div>
-          <Shot src={weather} phone={weatherPhone} alt="Atmoxis showing the weather in Paris: 9 degrees and partly cloudy, with a drawn sky, the sun's path and six readings." widths={[480, 800, 1280]} sizes="(min-width: 1000px) 760px, 90vw" />
-        </div>
-      </div>
-      <div data-ledge></div>
-    </section>
-
-    <section id="more" class="band" aria-labelledby="more-title">
-      <div class="in">
-        <h2 id="more-title" class="name front" data-solid>More work</h2>
-        <ul class="rows front clear" data-solid>
-          {
-            more.map((p) => (
-              <li id={p.id}>
+      <ul class="panel-card rows" data-solid>
+        {
+          more.map((p) => (
+            <li id={p.id}>
+              <ProjectIcon id={p.id} size={52} />
+              <div class="who">
                 <h3>
                   <a href={p.repo}>{p.name}</a>
                 </h3>
-                <div>
-                  <p class="what">{p.line}</p>
-                  <p>{p.summary}</p>
-                  {(p.status || p.credit) && <p class="tag">{[p.credit, p.status].filter(Boolean).join('. ')}</p>}
-                </div>
-                <p class="stack">{p.stack.join(', ')}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div data-ledge></div>
+                <p>{p.line}</p>
+              </div>
+              <div class="what">
+                <p><Words text={p.summary} /></p>
+                <p class="small">
+                  {p.stack.join(', ')}
+                  {(p.credit || p.status) && <b>{[p.credit, p.status].filter(Boolean).join('. ')}</b>}
+                </p>
+              </div>
+              <Icon name="out" size={20} class="out" />
+            </li>
+          ))
+        }
+      </ul>
     </section>
   </div>
 
-  <section id="skills" class="band tint" aria-labelledby="skills-title">
-    <div class="in">
-      <h2 id="skills-title" class="name front" data-solid>Skills</h2>
-      <p class="front lead" data-solid>Where a project uses a skill, the link goes to it.</p>
-      <div class="groups front clear" data-solid>
-        {
-          skillGroups.map((g) => (
-            <section>
-              <h3>{g.area}</h3>
-              <ul>
-                {g.skills.map((s) => {
-                  const p = s.proof ? projectById(s.proof) : undefined;
-                  return (
-                    <li>
-                      <b>{s.name}</b>
-                      {p && (
-                        <span>
-                          <a href={projectHref(p)}>{p.name}</a>: {s.where}
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          ))
-        }
-      </div>
+  <section id="skills" class="part in" aria-labelledby="skills-title">
+    <div class="head">
+      <h2 class="title front" id="skills-title" data-solid>
+        Skills. <span>Most of them link to the project where I used them.</span>
+      </h2>
+      <div data-ledge></div>
     </div>
-    <div data-ledge></div>
+    <div class="panel-card groups" data-solid>
+      {
+        skillGroups.map((g) => (
+          <section>
+            <h3>{g.area}</h3>
+            <ul>
+              {g.skills.map((s) => {
+                const p = s.proof ? projectById(s.proof) : undefined;
+                return (
+                  <li>
+                    <b>{s.name}</b>
+                    {p && (
+                      <span class="proof">
+                        <a href={projectHref(p)}>
+                          <ProjectIcon id={p.id} size={22} />
+                          <span>{p.name}</span>
+                        </a>{' '}
+                        <span>{s.where && <Words text={s.where} />}</span>
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
   </section>
 
-  <section id="experience" class="band" aria-labelledby="experience-title">
-    <div class="in">
-      <h2 id="experience-title" class="name front" data-solid>Experience</h2>
-      <div class="columns">
-        <div class="front" data-solid>
-          <h3>Work</h3>
-          <ul class="entries">
-            {
-              experience.map((e) => (
+  <section id="experience" class="part in" aria-labelledby="experience-title">
+    <div class="head">
+      <h2 class="title front" id="experience-title" data-solid>Experience. <span>Studies, work and languages.</span></h2>
+      <div data-ledge></div>
+    </div>
+    <div class="cards" data-solid>
+      {
+        (
+          [
+            ['Education', education],
+            ['Work', experience],
+          ] as const
+        ).map(([name, entries]) => (
+          <div class="panel-card entries">
+            <h3>{name}</h3>
+            <ul>
+              {entries.map((e) => (
                 <li>
                   <p class="when">{e.when}</p>
-                  <p class="title">{e.title}</p>
-                  <p>{e.detail}</p>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-        <div class="front" data-solid>
-          <h3>Education</h3>
-          <ul class="entries">
-            {
-              education.map((e) => (
-                <li>
-                  <p class="when">{e.when}</p>
-                  <p class="title">{e.title}</p>
                   <p>
-                    {e.where}.{e.detail && ` ${e.detail}`}
+                    <b>{e.title}</b>
+                    {e.where && <span>{e.where}</span>}
+                    {e.detail && <span>{e.detail}</span>}
                   </p>
                 </li>
-              ))
-            }
-          </ul>
-        </div>
-      </div>
-      <div class="front clear spoken" data-solid>
-        <h3>Languages I speak</h3>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+      <div class="panel-card spoken">
+        <h3>Languages</h3>
         <ul>
           {
             languages.map((l) => (
               <li>
-                <span class="own" lang={l.lang}>
+                <p class="own" lang={l.lang}>
                   {l.own}
-                </span>
-                <span>
-                  {l.name !== l.own && <b>{l.name}. </b>}
-                  <span class="level">{l.level}</span>
-                </span>
+                </p>
+                <p>
+                  <b>{l.name}</b> <span>{l.level}</span>
+                </p>
               </li>
             ))
           }
         </ul>
       </div>
     </div>
-    <div data-ledge></div>
   </section>
 
-  <section id="contact" class="band sky" aria-labelledby="contact-title">
-    <div class="in">
-      <h2 id="contact-title" class="name front" data-solid>Contact</h2>
-      <p class="front lead" data-solid>{availability} Write to me, or look through the code first.</p>
-      <ul class="ways front clear" data-solid>
-        <li>
-          <span>LinkedIn</span>{' '}
-          <a href={contact.linkedin.url}>{contact.linkedin.label}</a>
-        </li>
+  <section id="contact" class="part in" aria-labelledby="contact-title">
+    <div class="head">
+      <h2 class="title front" id="contact-title" data-solid>Contact. <span>{availability}</span></h2>
+      <div data-ledge></div>
+    </div>
+    <div class="reach" data-solid>
+      {
+        contact.email && (
+          <>
+            <p class="label">Write to me</p>
+            <p class="mail">
+              <a href={`mailto:${contact.email}`}>
+                {account}
+                <wbr />@{host}
+              </a>
+            </p>
+          </>
+        )
+      }
+      <p class="ways">
         {
           contact.email && (
-            <li>
-              <span>Email</span>{' '}
-              <a href={`mailto:${contact.email}`}>{contact.email}</a>
-            </li>
+            <button class="button solid needs-js" type="button" data-copy={contact.email}>
+              <Icon name="copy" size={18} class="idle" />
+              <Icon name="check" size={18} class="copied" />
+              <span data-copy-text>Copy</span>
+              <span class="visually-hidden">the email address</span>
+            </button>
           )
         }
-        <li>
-          <span>GitHub</span>{' '}
-          <a href={contact.github.url}>{contact.github.label}</a>
-        </li>
-      </ul>
+        <a class="button" href={contact.linkedin.url}><Icon name="linkedin" size={17} /> LinkedIn</a>
+        <a class="button" href={contact.github.url}><Icon name="github" size={18} /> GitHub</a>
+      </p>
     </div>
-    <div data-ledge></div>
   </section>
 </Base>
 
 <script>
-  import '../scripts/keyboard';
+  import '../scripts/demos';
 </script>
 
 <style>
-  /* Projects -------------------------------------------------------------- */
-
-  /* On phones: the title, a picture, the facts. Then the line he stands on. */
-  .side,
-  .across {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 24px;
-  }
-  .side > :global(.title),
-  .across > :global(.title) {
-    order: 1;
-  }
-  .side > .art {
-    order: 2;
-  }
-  .side > :global(.facts),
-  .across > :global(.facts) {
-    order: 3;
-  }
-  .across > .art {
-    order: 4;
-  }
-  .side > :global(.facts) {
-    margin-bottom: var(--lane);
-  }
-  .art :global(img) {
-    width: 100%;
-    border: 2px solid var(--ink);
-    border-radius: 6px;
-  }
-  .scans {
-    order: 4;
-    display: flex;
-    gap: 12px;
-    height: min(64vw, 300px);
-    overflow: hidden;
-    /* Room beside them for the character. */
-    width: calc(100% - 92px);
-    max-width: 460px;
-  }
-  .scans img {
-    flex: 1;
-    min-width: 0;
-    align-self: flex-start;
-    border: 2px solid var(--ink);
-    border-radius: 12px;
-  }
-  @media (max-width: 999px) {
-    #doco :global(.facts) {
-      margin-bottom: 8px;
-    }
-  }
-  .sentence {
-    margin-bottom: 26px;
-  }
-  .sentence blockquote {
-    margin: 0;
-    font: 500 clamp(1.875rem, 1.3rem + 2.3vw, 3.25rem) / 1.14 var(--serif);
-    letter-spacing: -0.012em;
-    text-wrap: balance;
-  }
-  mark {
-    padding-inline: 0.06em;
-    background: var(--marker);
-    color: inherit;
-  }
-  .sentence figcaption {
-    margin-top: 12px;
-  }
-  .sentence b {
-    font-weight: 600;
-  }
-  .keyline {
-    max-width: 24em;
-    min-height: 3em;
-    font-size: 1.25rem;
-    font-weight: 500;
-    line-height: 1.5;
-  }
-  .top {
-    height: var(--lane);
-  }
-  /* The upper edge of a window is a place to stand too, where nothing is above it. */
-  .perch {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 100%;
-    height: var(--lane);
-  }
-
-  @media (min-width: 1000px) {
-    /* Words on the left, pictures on the right. The pictures stand on the line. */
-    .side {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      grid-template-rows: auto minmax(0, 1fr);
-      column-gap: clamp(40px, 5vw, 80px);
-    }
-    .side > :global(.title) {
-      grid-area: 1 / 1;
-    }
-    .side > :global(.facts) {
-      grid-area: 2 / 1;
-    }
-    .side > .art {
-      grid-area: 1 / 2 / 3 / 3;
-      align-self: end;
-    }
-    .art :global(img) {
-      border-bottom: 0;
-      border-radius: 8px 8px 0 0;
-    }
-    /* The title above both columns, only as wide as its words. */
-    .under > :global(.title) {
-      grid-area: 1 / 1 / 2 / -1;
-      justify-self: start;
-      margin-bottom: 24px;
-    }
-    .under > .art {
-      grid-area: 2 / 2;
-    }
-    .flipped {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    }
-    /* No wider than its words, so he can stand on the picture beside it. */
-    .flipped :global(.title .line) {
-      max-width: 10.2em;
-    }
-    .flipped > .art {
-      grid-area: 2 / 1;
-    }
-    .flipped > :global(.facts) {
-      grid-area: 2 / 2;
-    }
-
-    /* The two scans stand in front of the home screen. */
-    .side > .doco {
-      align-self: start;
-    }
-    .art.doco :global(img) {
-      border-bottom: 2px solid var(--ink);
-      border-radius: 8px;
-    }
-    .scans {
-      grid-area: 1 / 2 / 3 / 3;
-      align-self: end;
-      justify-self: end;
-      width: 70%;
-      max-width: none;
-      height: 350px;
-      margin-right: 4%;
-      padding: 6px 6px 0;
-      gap: 24px;
-    }
-    /* A gap all around, so light pictures do not melt together at night. */
-    .scans img {
-      box-shadow: 0 0 0 6px var(--page);
-    }
-
-    .across {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      column-gap: clamp(40px, 5vw, 80px);
-      align-items: start;
-    }
-    .across > .art {
-      grid-column: 1 / -1;
-      margin-top: 40px;
-    }
-    .across > :global(.facts) {
-      margin-top: 14px;
-    }
-    /* Just above the keys, on the left. He walks along the rest of the row. */
-    #keybosho .art {
-      position: relative;
-      margin-top: 0;
-    }
-    .keyline {
-      position: absolute;
-      left: 0;
-      top: calc(var(--lane) - 14px);
-      transform: translateY(-100%);
-      min-height: 0;
-    }
+  h3 {
+    font-size: 1.1875rem;
+    letter-spacing: -0.018em;
   }
 
   /* More work ------------------------------------------------------------- */
 
   .rows {
-    margin-top: clamp(28px, 4vw, 52px);
+    padding: 6px;
   }
   .rows li {
+    position: relative;
     display: grid;
-    gap: 4px 40px;
-    padding-block: 18px 20px;
-    border-top: 1px solid var(--rule);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px 14px;
+    padding: 16px 12px;
+    border-radius: calc(var(--round-stage) - 6px);
+    transition: background-color var(--quick);
   }
-  h3 {
-    font-size: 1.75rem;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+  .rows li + li::before {
+    content: '';
+    position: absolute;
+    inset: 0 12px auto 78px;
+    border-top: 1px solid var(--line);
   }
+  /* The whole row is the link. */
   .rows h3 a {
-    text-decoration-thickness: 1.5px;
+    text-decoration: none;
+  }
+  .rows h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .rows h3 a:focus-visible {
+    outline: none;
+  }
+  .rows h3 a:focus-visible::after {
+    outline: 2.5px solid var(--accent);
+    outline-offset: -3px;
+    border-radius: calc(var(--round-stage) - 6px);
+  }
+  .who {
+    align-self: center;
+    line-height: 1.4;
+  }
+  .who p {
+    margin-top: 2px;
+    color: var(--soft);
+    font-size: var(--size-small);
+  }
+  .rows :global(.out) {
+    grid-area: 1 / 3;
+    margin-top: 4px;
+    color: var(--soft);
+    transition:
+      transform 0.3s var(--ease),
+      color var(--quick);
   }
   .what {
-    font-weight: 600;
+    grid-column: 2 / -1;
+    font-size: var(--size-small);
+    line-height: 1.5;
   }
-  .rows .tag {
+  .small {
     margin-top: 6px;
-  }
-  .stack {
-    font-size: 1rem;
     color: var(--soft);
+    font-size: var(--size-tiny);
   }
-  @media (min-width: 1000px) {
-    .rows li {
-      grid-template-columns: minmax(0, 3.4fr) minmax(0, 6fr) minmax(0, 2.6fr);
+  .small b {
+    display: block;
+    color: var(--ink);
+    font-weight: 560;
+  }
+  @media (hover: hover) {
+    .rows li:hover {
+      background: var(--card);
+      box-shadow: var(--shadow-card);
     }
-    .rows h3 {
-      font-size: 2.25rem;
-      margin-top: -0.12em;
+    .rows li:hover::before,
+    .rows li:hover + li::before {
+      border-color: transparent;
+    }
+    .rows li:hover :global(.out) {
+      color: var(--ink);
+      transform: translate(2px, -2px);
+    }
+  }
+  @media (min-width: 860px) {
+    .rows {
+      padding: 10px;
+    }
+    .rows li {
+      grid-template-columns: auto minmax(0, 4fr) minmax(0, 6fr) auto;
+      gap: 24px;
+      align-items: center;
+      padding: 20px 22px 20px 18px;
+    }
+    .rows li + li::before {
+      inset: 0 22px auto 94px;
+    }
+    .rows :global(.out) {
+      grid-area: auto;
+      margin: 0;
+    }
+    .what {
+      grid-column: auto;
+      font-size: 1rem;
+    }
+    .small {
+      font-size: var(--size-small);
+    }
+    .small b {
+      display: inline;
+      margin-left: 12px;
     }
   }
 
   /* Skills ---------------------------------------------------------------- */
 
-  .lead {
-    margin-top: 18px;
-    font-size: 1.25rem;
-    line-height: 1.45;
-    max-width: 44ch;
-  }
   .groups {
-    margin-top: clamp(28px, 4vw, 52px);
+    padding: 8px 18px;
   }
   .groups section {
-    break-inside: avoid;
-    padding-bottom: 40px;
+    padding-block: 22px 18px;
   }
-  .groups section:last-child {
-    padding-bottom: 0;
+  .groups section + section {
+    border-top: 1px solid var(--line);
   }
-  .groups h3,
-  .columns h3,
-  .spoken h3 {
-    margin-bottom: 12px;
+  .groups h3 {
+    margin-bottom: 8px;
   }
   .groups li {
-    padding-block: 5px;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    gap: 12px;
+    align-items: baseline;
+    padding-block: 6px;
+    font-size: var(--size-small);
     line-height: 1.4;
   }
   .groups b {
-    font-weight: 600;
+    font-weight: 500;
   }
-  .groups li span {
+  .proof {
+    color: var(--soft);
+  }
+  .proof a {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 7px;
+    color: var(--ink);
+    font-weight: 560;
+    text-decoration-color: transparent;
+  }
+  /* The skill and the project stand on one line, also when the name needs two. */
+  .proof a > span {
+    align-self: baseline;
+  }
+  .proof > span {
     display: block;
-    font-size: 1rem;
+    margin-top: 1px;
+    padding-left: 29px;
+    font-size: var(--size-tiny);
   }
-  @media (min-width: 720px) {
-    .groups {
-      columns: 2;
-      column-gap: 56px;
+  @media (hover: hover) {
+    .proof a:hover {
+      text-decoration-color: currentColor;
     }
   }
-  @media (min-width: 1100px) {
+  @media (min-width: 860px) {
     .groups {
-      columns: 3;
+      padding: 14px clamp(28px, 3.4vw, 44px);
+    }
+    .groups section {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+      gap: 32px;
+      padding-block: 32px 28px;
+    }
+    .groups ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px 32px;
+    }
+    .groups li {
+      display: block;
+      padding: 0;
+      font-size: 1rem;
+    }
+    .groups b {
+      font-weight: 600;
+    }
+    .proof {
+      display: block;
+      margin-top: 4px;
+      font-size: var(--size-small);
+    }
+    .proof a {
+      font-weight: 500;
+    }
+    .proof > span {
+      font-size: var(--size-small);
     }
   }
 
   /* Experience ------------------------------------------------------------ */
 
-  .columns {
+  .cards {
+    position: relative;
+    z-index: 2;
     display: grid;
-    gap: 40px clamp(40px, 5vw, 80px);
-    margin-top: clamp(28px, 4vw, 52px);
+    gap: 12px;
+  }
+  .entries,
+  .spoken {
+    padding: 22px 18px;
+  }
+  .entries li {
+    padding-top: 16px;
   }
   .entries li + li {
-    margin-top: 22px;
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
   }
   .when {
-    font-size: 1rem;
-    font-variant-numeric: tabular-nums;
     color: var(--soft);
+    font-size: var(--size-small);
   }
-  .title {
-    font-weight: 600;
+  .entries b {
+    display: block;
     line-height: 1.4;
   }
-  .spoken {
-    margin-top: 48px;
+  .entries span {
+    display: block;
+    color: var(--soft);
+    font-size: var(--size-small);
   }
   .spoken ul {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px 24px;
+    gap: 18px 16px;
+    margin-top: 12px;
   }
   .spoken li {
-    display: grid;
-    align-content: end;
     line-height: 1.4;
   }
-  .spoken b {
-    font-weight: 600;
-  }
-  .level {
-    white-space: nowrap;
-  }
   .own {
-    font: 500 2.25rem/1.4 var(--serif);
-    letter-spacing: -0.01em;
+    font-size: 1.875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.03em;
   }
   .own:lang(bn) {
-    font-family: 'Tiro Bangla', serif;
-    font-weight: 400;
+    font-family: 'Anek Bangla', sans-serif;
+    letter-spacing: 0;
   }
   .own:lang(hi) {
-    font-family: 'Tiro Devanagari Hindi', serif;
-    font-weight: 400;
+    font-family: 'Anek Devanagari', sans-serif;
+    letter-spacing: 0;
   }
   .own:lang(ur) {
     font-family: 'Gulzar', serif;
-    font-weight: 400;
+    font-size: 2.375rem;
+    /* Its letters hang low. The line stays as high as the others. */
+    line-height: 1.184;
+    letter-spacing: 0;
+  }
+  .spoken b {
+    font-weight: 560;
+  }
+  .spoken p + p {
+    font-size: var(--size-small);
+  }
+  .spoken p span {
+    display: block;
+    color: var(--soft);
   }
   @media (min-width: 860px) {
-    .columns {
+    .cards {
       grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .entries,
+    .spoken {
+      padding: 30px 32px 32px;
+    }
+    .entries li {
+      display: grid;
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: 20px;
+      padding-top: 20px;
+    }
+    .entries li + li {
+      margin-top: 20px;
+    }
+    .entries ul {
+      margin-top: 4px;
+    }
+    .when {
+      padding-top: 2px;
+    }
+    .spoken {
+      grid-column: 1 / -1;
     }
     .spoken ul {
-      grid-template-columns: repeat(5, auto);
-      justify-content: space-between;
+      grid-template-columns: repeat(5, 1fr);
+      margin-top: 14px;
     }
     .own {
-      font-size: 3rem;
+      font-size: 2.5rem;
+    }
+    .own:lang(ur) {
+      font-size: 3.125rem;
+      line-height: 1.2;
     }
   }
 
   /* Contact --------------------------------------------------------------- */
 
-  .ways {
-    margin-top: 28px;
+  .reach {
+    position: relative;
+    z-index: 2;
+    padding: 26px 20px 22px;
+    border-radius: var(--round-stage);
+    background: linear-gradient(var(--sky-top), var(--sky));
   }
-  .ways li {
-    display: grid;
-    padding-block: 10px;
+  .label {
+    font-weight: 500;
   }
-  .ways span {
+  .mail {
+    margin-top: 4px;
+    /* The address is 28 letters long and stays on one line from 360 pixels up. */
+    font-size: clamp(1.25rem, 5.6vw, 3.5rem);
     font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
   }
-  .ways a {
-    justify-self: start;
-    max-width: 100%;
-    font: 500 clamp(1.4rem, 1rem + 2.6vw, 3.25rem) / 1.25 var(--serif);
-    letter-spacing: -0.01em;
+  .mail a {
+    text-decoration-color: transparent;
+    text-decoration-thickness: 0.05em;
   }
-  @media (min-width: 720px) {
-    .ways li {
-      grid-template-columns: 8rem 1fr;
-      align-items: baseline;
+  .ways {
+    display: flex;
+    gap: 7px;
+    margin-top: 22px;
+  }
+  .ways .button {
+    flex: auto;
+    padding: 0;
+    font-size: var(--size-small);
+  }
+  .ways .button:not(.solid) {
+    background: light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.14));
+  }
+  .ways :global(.copied),
+  .ways :global(.done .idle) {
+    display: none;
+  }
+  .ways :global(.done .copied) {
+    display: block;
+  }
+  @media (hover: hover) {
+    .mail a:hover {
+      text-decoration-color: currentColor;
+    }
+    .ways .button:not(.solid):hover {
+      background: light-dark(#fff, rgb(255 255 255 / 0.24));
+    }
+  }
+  @media (min-width: 860px) {
+    .reach {
+      padding: clamp(40px, 5vw, 64px) clamp(32px, 4.4vw, 56px);
+    }
+    .label {
+      font-size: var(--size-lead);
+    }
+    .ways {
+      gap: 8px;
+      margin-top: 32px;
+    }
+    .ways .button {
+      flex: none;
+      padding-inline: 20px;
+      font-size: 1rem;
     }
   }
 </style>

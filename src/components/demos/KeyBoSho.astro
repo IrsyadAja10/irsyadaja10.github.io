@@ -1,0 +1,335 @@
+---
+// KeyBoSho in small: its keyboard page with a sample profile. Press a real key, or
+// tap one, and it lights up and says what it does. Phones get the changed keys only.
+import { board, changed, UNITS, type Key } from '../../data/keyboard';
+import Icon from '../Icon.astro';
+
+const pct = (v: number, of: number) => `${+((v / of) * 100).toFixed(3)}%`;
+const look = (k: Key) => [k.does && !k.off && 'does', k.off && 'off', k.shortcut && 'shortcut'];
+const first = board.find((k) => k.code === 'CapsLock')!;
+---
+
+<div class="stage" data-demo="keybosho" inert role="group" aria-label="Try KeyBoSho: press a key and see what it does">
+  <div class="display">
+    <p class="says" aria-live="polite">
+      <kbd data-key-name>{first.name}</kbd> <Icon name="arrow" size={20} />
+      <span data-key-says>{first.says}</span>
+    </p>
+    <div class="segments needs-js" role="group" aria-label="Profile">
+      <button type="button" data-profile="default" aria-pressed="true">Default</button>
+      <button type="button" data-profile="gaming" aria-pressed="false">Gaming</button>
+    </div>
+  </div>
+
+  <div class="board" aria-hidden="true">
+    <div class="keys">
+      {
+        board.map((k) => (
+          <i
+            class:list={['key', ...look(k)]}
+            data-key={k.code}
+            data-name={k.name}
+            data-says={k.says}
+            data-gaming={k.gaming}
+            style={`left:${pct(k.x, UNITS.width)};top:${pct(k.y, UNITS.height)};width:${pct(k.w, UNITS.width)};height:${pct(k.h, UNITS.height)}`}
+          >
+            <span>
+              {k.text}
+              {k.does && <em>{k.does}</em>}
+            </span>
+          </i>
+        ))
+      }
+    </div>
+  </div>
+
+  <ul class="few">
+    {
+      changed.map((k) => (
+        <li>
+          <button type="button" class:list={['key', ...look(k)]} data-key={k.code} data-name={k.name} data-says={k.says} data-gaming={k.gaming}>
+            <span>
+              {k.name.replace('Right ', 'R ').replace('Left Windows', 'L Win')}
+              {k.does && <em>{k.does}</em>}
+            </span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+
+  <ul class="legend">
+    <li><i class="swatch does"></i>Remapped</li>
+    <li><i class="swatch off"></i>Disabled</li>
+    <li><i class="swatch shortcut"></i>Starts a shortcut</li>
+    <li class="tip">Press any key on your own keyboard. It lights up here.</li>
+  </ul>
+</div>
+
+<style>
+  .stage {
+    --blue: light-dark(#1f62cc, #86b3ff);
+    --tint: light-dark(#e9f0fb, #22324f);
+    --cap: light-dark(#ffffff, #2a2e37);
+    --cap-low: light-dark(#f7f8fa, #252932);
+    --edge: light-dark(rgb(15 30 60 / 0.14), rgb(255 255 255 / 0.1));
+    --edge-low: light-dark(rgb(15 30 60 / 0.26), rgb(0 0 0 / 0.55));
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 16px;
+    padding: 18px 16px;
+    border-radius: var(--round-stage);
+    background: light-dark(#dfe6f0, #15181e);
+    box-shadow: inset 0 0 0 1px light-dark(transparent, rgb(255 255 255 / 0.08));
+    overflow: clip;
+  }
+
+  .display {
+    display: grid;
+    gap: 14px;
+  }
+  .says {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    /* The same height, however much the key has to say, so nothing below moves. */
+    min-height: 4.4rem;
+    font-size: 1.0625rem;
+    font-weight: 560;
+    letter-spacing: -0.014em;
+    line-height: 1.3;
+  }
+  .says :global(svg) {
+    display: none;
+    color: var(--soft);
+  }
+  .says span {
+    flex: 1;
+  }
+  kbd {
+    padding: 7px 13px 9px;
+    border-radius: 10px;
+    background: var(--cap);
+    box-shadow:
+      inset 0 0 0 1px var(--edge),
+      0 2px 0 var(--edge-low);
+    font: inherit;
+    white-space: nowrap;
+  }
+  .segments {
+    order: -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 3px;
+    border-radius: 99px;
+    background: light-dark(rgb(15 30 60 / 0.08), rgb(255 255 255 / 0.08));
+  }
+  .segments button {
+    min-height: 40px;
+    padding-inline: 18px;
+    border-radius: 99px;
+    color: light-dark(#4b5365, var(--soft));
+    font-size: 0.9375rem;
+    font-weight: 560;
+    transition:
+      background-color var(--quick),
+      color var(--quick);
+  }
+  .segments button[aria-pressed='true'] {
+    background: light-dark(#fff, #4a5160);
+    box-shadow: 0 1px 3px rgb(15 30 60 / 0.18);
+    color: var(--ink);
+  }
+
+  .key {
+    font-style: normal;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+  .key span {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 7px;
+    background: linear-gradient(var(--cap), var(--cap-low));
+    box-shadow:
+      inset 0 0 0 1px var(--edge),
+      inset 0 -2px 0 var(--edge-low);
+    line-height: 1.1;
+    text-align: left;
+    transition:
+      transform 0.12s,
+      background-color 0.25s;
+  }
+  .key em {
+    color: var(--blue);
+    font-size: 0.92em;
+    font-style: normal;
+    font-weight: 650;
+  }
+  .does span {
+    background: var(--tint);
+    box-shadow:
+      inset 0 0 0 1.5px var(--blue),
+      inset 0 -3px 0 var(--blue);
+  }
+  .off span {
+    background: transparent;
+    outline: 1.5px dashed light-dark(rgb(15 30 60 / 0.42), rgb(255 255 255 / 0.36));
+    outline-offset: -1.5px;
+    box-shadow: none;
+    color: var(--soft);
+  }
+  .off em {
+    color: var(--soft);
+  }
+  .shortcut span::after {
+    content: '';
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+  .key:global(.down) span {
+    background: var(--blue);
+    box-shadow: inset 0 0 0 1px var(--blue);
+    color: light-dark(#fff, #0b1220);
+    transform: translateY(1.5px);
+  }
+  .key:global(.down) em {
+    color: inherit;
+  }
+  .key:global(.down.shortcut) span::after {
+    background: currentColor;
+  }
+
+  .board {
+    display: none;
+  }
+  .few {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+  }
+  .few .key {
+    display: block;
+    width: 100%;
+    height: 70px;
+  }
+  .few .key span {
+    padding: 9px 9px 11px;
+    border-radius: 11px;
+    font-size: 0.8125rem;
+    font-weight: 560;
+  }
+  .few li:nth-child(-n + 2) {
+    grid-column: span 2;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    color: var(--soft);
+    font-size: 0.875rem;
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+  }
+  .swatch.does {
+    background: var(--tint);
+    box-shadow: inset 0 0 0 1.5px var(--blue);
+  }
+  .swatch.off {
+    border: 1.5px dashed currentColor;
+  }
+  .swatch.shortcut {
+    width: 8px;
+    height: 8px;
+    margin-inline: 3px;
+    border-radius: 50%;
+    background: var(--blue);
+  }
+  .legend .tip {
+    display: none;
+  }
+
+  @media (min-width: 860px) {
+    .stage {
+      gap: 26px;
+      padding: clamp(24px, 3vw, 40px);
+    }
+    .display {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 32px;
+    }
+    .says {
+      min-height: 0;
+      gap: 16px;
+      font-size: clamp(1.3125rem, 2vw, 1.625rem);
+      letter-spacing: -0.024em;
+    }
+    .segments {
+      order: 0;
+    }
+    .says :global(svg) {
+      display: block;
+    }
+    .few {
+      display: none;
+    }
+    .board {
+      /* The width of one key, from the width of the stage. */
+      --unit: calc((var(--measure) - 2 * clamp(24px, 3vw, 40px) - 2 * var(--pad)) / 22.44);
+      --pad: clamp(10px, 1.3vw, 18px);
+      display: block;
+      padding: var(--pad);
+      border-radius: 20px;
+      background: light-dark(#f3f6fa, #1c2027);
+      box-shadow:
+        inset 0 0 0 1px light-dark(#fff, rgb(255 255 255 / 0.07)),
+        0 30px 50px -36px var(--lift);
+    }
+    .keys {
+      position: relative;
+      width: calc(var(--unit) * 22.5);
+      height: calc(var(--unit) * 6.25);
+    }
+    .board .key {
+      position: absolute;
+      padding: 0 calc(var(--unit) * 0.09) calc(var(--unit) * 0.09) 0;
+    }
+    .board .key span {
+      padding: 0.45em 0.55em 0.5em;
+      font-size: clamp(0.5625rem, calc(var(--unit) * 0.245), 0.8125rem);
+      font-weight: 500;
+    }
+    .legend .tip {
+      display: flex;
+      margin-left: auto;
+    }
+  }
+  @media (min-width: 860px) and (hover: hover) {
+    .board .key:hover:not(:global(.down)) span {
+      background: light-dark(#eef2f8, #333844);
+    }
+  }
+</style>

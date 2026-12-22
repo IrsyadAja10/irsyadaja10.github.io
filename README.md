@@ -27,6 +27,7 @@ Everything you read on the site is in `src/data`.
 | `projects.ts` | Projects and case studies |
 | `skills.ts` | Skills, and the project that proves each one |
 | `answers.ts` | What the character can answer |
+| `doco.ts`, `aldren.ts`, `keyboard.ts`, `frenmot.ts`, `atmoxis.ts` | The sample data of the five working copies |
 
 - **Change what you are looking for:** `lookingFor` in `profile.ts`. It shows in
   the introduction, in the contact section and in the answers.
@@ -39,6 +40,14 @@ Everything you read on the site is in `src/data`.
 
 `public/social.png` is the preview picture for shared links. It is a fixed image,
 so replace it if you change the first line of the home page.
+
+## The working copies
+
+Each of the five main projects has a small part that works in the page. The markup
+and the look are in `src/components/demos`, the behaviour is in `src/demos`. They
+follow the rules of the real apps, with sample data, and nothing leaves the page.
+When you change a rule in an app, change it here too: the order of the checks in
+`aldren.ts`, the scheduler in `srs.ts`.
 
 ## Put it online
 
@@ -73,19 +82,21 @@ example.com {
 src/
   data/         the content
   pages/        home page, case studies, 404
-  components/   the cover, project texts, diagrams, screenshots
+  components/   the first screen, a project, icons, screenshots
+    demos/        the five working copies, as they look
+  demos/        the five working copies, as they behave
   styles/       colours, sizes and the few shared classes
   character/    the character, loaded after the page
     face.ts       the drawing of the head and shoulders
     rig.ts        the drawing of the walking body
     pose.ts       turns a list of numbers into a pose
     acting.ts     what each state and gesture looks like
-    head.ts       the portrait on the cover and the small head in the panel
+    head.ts       the portrait on the first screen and the small head in the panel
     character.ts  what the walking figure does and where he goes
     ledges.ts     where he may stand
     panel.ts      the question panel
     match.ts      finds an answer for a question
-  scripts/      the small script every page runs
+  scripts/      the small script every page runs, and the one that loads the demos
 ```
 
 When you add something to a page, three marks matter to the character:
@@ -97,9 +108,12 @@ When you add something to a page, three marks matter to the character:
 ## Credits
 
 - Typefaces, all under the SIL Open Font License, cut down to the letters the site
-  needs: [Libre Caslon Condensed](https://github.com/ertekinno/libre-caslon-condensed),
-  [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk),
-  [Tiro Bangla and Tiro Devanagari Hindi](https://github.com/TiroTypeworks/Indigo) and
+  needs: [Google Sans Flex](https://github.com/googlefonts/googlesans-flex),
+  [Google Sans Code](https://github.com/googlefonts/googlesans-code),
+  [Doto](https://github.com/oliverlalan/Doto),
+  [Fraunces](https://github.com/undercasetype/Fraunces),
+  [Newsreader](https://github.com/productiontype/Newsreader),
+  [Anek Bangla and Anek Devanagari](https://github.com/EkType/Anek) and
   [Gulzar](https://github.com/googlefonts/gulzar). The licence is in
   `src/assets/fonts/OFL.txt`.
 - Interactive Fiction is built with Krishna Bansal.

@@ -27,7 +27,7 @@ export class Head {
       this.el = el;
     } else {
       this.el = document.createElement('span');
-      this.el.className = 'head';
+      this.el.className = 'head-face';
       this.el.setAttribute('aria-hidden', 'true');
       this.el.innerHTML = bust(`h${count++}`, [213, 160, 1440, 1440]);
     }

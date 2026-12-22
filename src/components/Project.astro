@@ -1,0 +1,129 @@
+---
+// One project on the home page: its icon and claim, a small working piece of it
+// (the slot), and the facts underneath.
+import type { Project } from '../data/projects';
+import AppIcon from './AppIcon.astro';
+import Icon from './Icon.astro';
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+---
+
+<section id={p.id} class="part in" aria-labelledby={`${p.id}-title`}>
+  <div class="head">
+    <div class="front" data-solid>
+      <AppIcon id={p.id} size={64} class="icon" />
+      <h2 class="title" id={`${p.id}-title`}>
+        <b>{p.name}.</b> <span>{p.line}</span>
+      </h2>
+      {p.status && <p class="status">{p.status}</p>}
+    </div>
+    <div data-ledge></div>
+  </div>
+
+  <slot />
+
+  <div class="facts front" data-solid>
+    <div>
+      <p class="lead">{p.summary}</p>
+      {p.limit && <p class="limit"><b>Known limit.</b> {p.limit}</p>}
+    </div>
+    <div class="aside">
+      <ul class="tags" aria-label="Built with">
+        {p.stack.map((s) => <li>{s}</li>)}
+      </ul>
+      <p class="links">
+        {
+          p.study && (
+            <a class="button solid small" href={`/work/${p.id}/`}>
+              <span>Case study<span class="visually-hidden"> on {p.name}</span></span>
+              <Icon name="arrow" size={17} class="go" />
+            </a>
+          )
+        }
+        {
+          p.live && (
+            <a class:list={['button', 'small', !p.study && 'solid']} href={p.live}>
+              <span>Open app<span class="visually-hidden">: {p.name}</span></span>
+              <Icon name="out" size={17} class="out" />
+            </a>
+          )
+        }
+        <a class="button small" href={p.repo}>
+          <Icon name="github" size={17} />
+          <span>Code<span class="visually-hidden"> of {p.name} on GitHub</span></span>
+        </a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style define:vars={{ icon: `${p.id}-icon`, title: `${p.id}-title` }}>
+  .icon {
+    view-transition-name: var(--icon);
+    width: 56px;
+    height: 56px;
+  }
+  h2 {
+    margin-top: 16px;
+    view-transition-name: var(--title);
+  }
+  h2 b {
+    font-weight: inherit;
+  }
+  .status {
+    margin-top: 12px;
+  }
+  .facts {
+    display: grid;
+    gap: 24px 48px;
+    margin-top: 24px;
+  }
+  .limit {
+    margin-top: 14px;
+    color: var(--soft);
+    font-size: var(--size-small);
+  }
+  .limit b {
+    color: var(--ink);
+  }
+  .aside {
+    display: grid;
+    align-content: space-between;
+    gap: 20px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  /* Three buttons side by side need the room of the arrows on a narrow phone. */
+  @media (max-width: 389px) {
+    .links .button {
+      padding-inline: 14px;
+    }
+    .links :global(.go),
+    .links :global(.out) {
+      display: none;
+    }
+  }
+  @media (min-width: 720px) {
+    .icon {
+      width: 64px;
+      height: 64px;
+    }
+    h2 {
+      margin-top: 22px;
+    }
+  }
+  @media (min-width: 860px) {
+    .facts {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      margin-top: 32px;
+    }
+    .aside {
+      justify-items: start;
+    }
+  }
+</style>

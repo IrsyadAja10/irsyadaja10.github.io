@@ -1,0 +1,442 @@
+---
+// Frenmot in small: a text whose words you can tap and keep, and the flashcards
+// they turn into. Without JavaScript the text, one word and one card are shown.
+import { deck, text, words } from '../../data/frenmot';
+import { GRADES, newCard, schedule, short, type Grade } from '../../demos/srs';
+import Icon from '../Icon.astro';
+
+const state = (id: string) => deck.find((d) => d.id === id)?.state;
+const first = words[0]!;
+const card = newCard(deck[0]);
+---
+
+<div class="stage" data-demo="frenmot" inert role="group" aria-label="Try Frenmot: tap a word to keep it, then review it">
+  <div class="page">
+    <p class="label">Read</p>
+    <p class="text" lang="fr" data-text>
+      {
+        text.map((part) =>
+          typeof part === 'string' ? (
+            part
+          ) : (
+            <button type="button" data-word={part.id} data-form={part.form} data-state={state(part.id)} aria-pressed="false">
+              {part.text}
+            </button>
+          ),
+        )
+      }
+    </p>
+    <div class="slip" data-slip>
+      <div class="found" aria-live="polite">
+        <p class="word" lang="fr" data-slip-word>préfère</p>
+        <p class="about" data-slip-form>Form of préférer (présent, je; présent, il/elle).</p>
+        <p class="about" data-slip-about>Not in your words yet.</p>
+      </div>
+      <p class="act needs-js">
+        <button type="button" class="listen" data-listen hidden aria-label="Listen"><Icon name="sound" size={20} /></button>
+        <button type="button" class="add" data-add><Icon name="plus" size={17} /> <span data-add-text>Add préférer</span></button>
+        <span class="kept" data-kept hidden><Icon name="check" size={17} /> In your words</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="review">
+    <div class="counts">
+      <p>Review</p>
+      <p class="numbers">
+        <span class="fresh"><b data-count="new">1</b> new</span>
+        <span class="learning"><b data-count="learning">1</b> learning</span>
+        <span class="due"><b data-count="review">2</b> to review</span>
+      </p>
+    </div>
+    <div class="pile">
+      <i></i>
+      <div class="card" data-card>
+        <div class="face" data-face>
+          <p class="prompt" lang="fr" data-prompt>{first.show}</p>
+          <p class="pos" data-pos>{first.pos}</p>
+          <div class="answer" data-answer>
+            <p class="en" data-en>{first.en}</p>
+            <p class="example" lang="fr" data-example>{first.example}</p>
+          </div>
+        </div>
+        <button type="button" class="show" data-show hidden>Show answer</button>
+        <div class="grades" data-grades role="group" aria-label="How well did you know it?">
+          {
+            GRADES.map((label, i) => (
+              <button type="button" data-grade={i}>
+                <b>{label}</b>
+                <span>{short(schedule(card, i as Grade).wait)}</span>
+              </button>
+            ))
+          }
+        </div>
+        <div class="done" data-done hidden>
+          <p class="prompt">Done for today.</p>
+          <ul data-next></ul>
+          <button type="button" class="show" data-again>Start again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .stage {
+    --paper: light-dark(#fffdf8, #1b1a15);
+    --sunk: light-dark(#f3efe6, #26241d);
+    --text: light-dark(#1c1a17, #ece6da);
+    --text-2: light-dark(#47433c, #cdc6b8);
+    --muted: light-dark(#6c665d, #a39c8d);
+    --rule: light-dark(#e2dccf, #35322a);
+    --rule-strong: light-dark(#a89f8d, #6d675a);
+    --blue: light-dark(#2546a8, #9db4f2);
+    --blue-soft: light-dark(#e6ecf8, #26315a);
+    --red: light-dark(#b4362a, #ee8172);
+    --amber: light-dark(#8f5a00, #e2ac52);
+    --green: light-dark(#2c7148, #73c393);
+    --serif: 'Newsreader', Georgia, serif;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 22px;
+    padding: 14px 14px 26px;
+    border-radius: var(--round-stage);
+    background: light-dark(#22396f, #17244a);
+    overflow: clip;
+  }
+
+  .page,
+  .card {
+    background: var(--paper);
+    color: var(--text);
+  }
+  .page {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 18px 14px;
+    border-radius: calc(var(--round-stage) - 10px);
+    box-shadow: 0 30px 50px -30px rgb(0 0 0 / 0.5);
+  }
+  .label {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .text {
+    margin-block: 8px 20px;
+    font: 400 1.4375rem / 1.62 var(--serif);
+    letter-spacing: 0;
+    text-wrap: wrap;
+  }
+  .text button {
+    --dots: transparent;
+    padding-block: 2px 4px;
+    border-radius: 5px;
+    background: radial-gradient(circle, var(--dots) 1.2px, transparent 1.5px) 1px 100% / 5px 3px repeat-x;
+    line-height: 1.25;
+    transition:
+      background-color var(--quick),
+      box-shadow var(--quick);
+  }
+  .text [data-state='new'] {
+    --dots: var(--blue);
+  }
+  .text [data-state='learning'],
+  .text [data-state='relearning'] {
+    --dots: var(--amber);
+  }
+  .text [data-state='review'] {
+    background-image: linear-gradient(var(--rule-strong), var(--rule-strong));
+    background-size: 100% 1.5px;
+  }
+  .text [aria-pressed='true'] {
+    background-color: var(--blue-soft);
+    box-shadow: 0 0 0 4px var(--blue-soft);
+  }
+  .slip {
+    display: grid;
+    gap: 12px;
+    align-content: space-between;
+    min-height: 164px;
+    margin-inline: -6px;
+    margin-top: auto;
+    padding: 14px 14px 12px;
+    border-radius: 14px;
+    background: var(--sunk);
+  }
+  .word {
+    font: 600 1.4375rem / 1.2 var(--serif);
+    letter-spacing: 0;
+  }
+  .about:empty {
+    display: none;
+  }
+  .about {
+    margin-top: 3px;
+    color: var(--text-2);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+  .act {
+    display: flex;
+    gap: 8px;
+  }
+  .add,
+  .listen,
+  .show {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding-inline: 16px;
+    border-radius: 10px;
+    background: var(--blue);
+    color: light-dark(#fff, #131a33);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    transition:
+      background-color var(--quick),
+      opacity var(--quick),
+      transform 0.3s var(--ease);
+  }
+  .kept {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    color: var(--green);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .add[hidden],
+  .kept[hidden],
+  .listen[hidden],
+  .show[hidden],
+  .grades[hidden],
+  .answer[hidden],
+  .done[hidden],
+  .face[hidden] {
+    display: none;
+  }
+  .add:active,
+  .listen:active,
+  .show:active,
+  .grades button:active {
+    transform: scale(0.97);
+  }
+  .listen {
+    width: 44px;
+    padding: 0;
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--rule-strong);
+    color: var(--text);
+  }
+
+  .counts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 16px;
+    margin-bottom: 14px;
+    padding-inline: 6px;
+    color: #fff;
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  .numbers {
+    display: flex;
+    gap: 14px;
+    color: #cfd8f0;
+    font-size: 0.875rem;
+    font-weight: 450;
+  }
+  .numbers b {
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  /* A card, and the edges of the ones below it. */
+  .pile {
+    position: relative;
+  }
+  .pile i,
+  .pile::before {
+    content: '';
+    position: absolute;
+    inset: auto 14px -8px;
+    height: 40px;
+    border-radius: 18px;
+    background: light-dark(#d5d9e6, #3a4062);
+  }
+  .pile::before {
+    inset-inline: 28px;
+    bottom: -15px;
+    background: light-dark(#a9b2cc, #2b3459);
+  }
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 318px;
+    padding: 24px 14px 14px;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.5);
+    text-align: center;
+  }
+  .face {
+    margin-block: auto;
+  }
+  .prompt {
+    font: 500 2.5rem / 1.1 var(--serif);
+    letter-spacing: -0.01em;
+  }
+  .pos {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .answer {
+    margin: 16px auto 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+  .en {
+    font-size: 1.3125rem;
+    font-weight: 560;
+    line-height: 1.3;
+  }
+  .example {
+    max-width: 30ch;
+    margin: 6px auto 0;
+    color: var(--text-2);
+    font: 400 1.125rem / 1.4 var(--serif);
+  }
+  .show {
+    width: 100%;
+    min-height: 56px;
+    margin-top: 18px;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+  .grades {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 18px;
+  }
+  .grades button {
+    display: grid;
+    align-content: center;
+    gap: 1px;
+    min-height: 56px;
+    border-radius: 12px;
+    background: var(--sunk);
+    line-height: 1.25;
+    transition:
+      background-color var(--quick),
+      transform 0.3s var(--ease);
+  }
+  .grades b {
+    font-size: 0.9375rem;
+  }
+  .grades span {
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-grade='0'] b {
+    color: var(--red);
+  }
+  [data-grade='1'] b {
+    color: var(--amber);
+  }
+  [data-grade='2'] b {
+    color: var(--green);
+  }
+  [data-grade='3'] b {
+    color: var(--blue);
+  }
+  .done {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .done ul {
+    margin: 14px 8px auto;
+    text-align: left;
+  }
+  .done :global(li) {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 7px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.9375rem;
+  }
+  .done :global(li:first-child) {
+    border-top: 0;
+  }
+  .done :global(li b) {
+    font: 500 1.125rem / 1.3 var(--serif);
+  }
+  .done :global(li span) {
+    color: var(--muted);
+  }
+  @media (hover: hover) {
+    .text button:hover {
+      background-color: var(--sunk);
+      box-shadow: 0 0 0 4px var(--sunk);
+    }
+    .text [aria-pressed='true']:hover {
+      background-color: var(--blue-soft);
+      box-shadow: 0 0 0 4px var(--blue-soft);
+    }
+    .add:hover,
+    .show:hover {
+      background: light-dark(#1b3686, #bccbf7);
+    }
+    .grades button:hover {
+      background: var(--rule);
+    }
+  }
+
+  @media (min-width: 860px) {
+    .stage {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(28px, 3.6vw, 48px);
+      padding: 18px clamp(24px, 3.4vw, 44px) 18px 18px;
+    }
+    .page {
+      padding: 28px 32px 20px;
+    }
+    .text {
+      margin-block: 12px 28px;
+      font-size: clamp(1.625rem, 2.3vw, 2rem);
+      line-height: 1.58;
+    }
+    .slip {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      align-content: center;
+      min-height: 118px;
+      margin-inline: -14px;
+      padding: 16px 18px;
+    }
+    .review {
+      align-self: center;
+      padding-bottom: 14px;
+    }
+    .card {
+      min-height: 384px;
+      padding: 32px 18px 18px;
+      border-radius: 22px;
+    }
+    .prompt {
+      font-size: 3rem;
+    }
+    .done .prompt {
+      font-size: 2.25rem;
+    }
+  }
+</style>

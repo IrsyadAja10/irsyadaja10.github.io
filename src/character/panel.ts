@@ -12,6 +12,8 @@ const make = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', tex
   if (text) el.textContent = text;
   return el;
 };
+const icon = (d: string) =>
+  `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const send = (name: string, detail?: unknown) => document.dispatchEvent(new CustomEvent(name, { detail }));
 
 class Panel {
@@ -35,30 +37,30 @@ class Panel {
     const title = make('h2', '', 'Ask me');
     title.id = 'panel-title';
     title.tabIndex = -1;
+    title.append(make('small', '', 'I answer from what is on this site'));
     const close = make('button', 'panel-close');
     close.type = 'button';
     close.setAttribute('aria-label', 'Close');
-    close.innerHTML =
-      '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
+    close.innerHTML = icon('M6 6l12 12M18 6 6 18');
     close.addEventListener('click', () => this.close());
     top.append(this.head.el, title, close);
 
     this.log.setAttribute('role', 'log');
     this.log.tabIndex = 0;
     this.log.setAttribute('aria-label', 'Questions and answers');
-    this.write(make('p', '', greeting));
+    this.write(make('p', 'panel-said', greeting));
 
     const form = make('form', 'panel-form');
-    const label = make('label', '', 'Your question');
-    label.htmlFor = this.input.id = 'panel-question';
     this.input.type = 'text';
+    this.input.placeholder = 'Your question';
+    this.input.setAttribute('aria-label', 'Your question');
     this.input.maxLength = 200;
     this.input.autocomplete = 'off';
     this.input.enterKeyHint = 'send';
-    const ask = make('button', 'button solid', 'Ask');
-    const row = make('div');
-    row.append(this.input, ask);
-    form.append(label, row);
+    const ask = make('button');
+    ask.setAttribute('aria-label', 'Ask');
+    ask.innerHTML = icon('M12 19V5M6 11l6-6 6 6');
+    form.append(this.input, ask);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const question = this.input.value.trim();
@@ -109,14 +111,14 @@ class Panel {
     entry.append(...nodes);
     this.log.append(entry);
     // Show the question and the start of its answer, even when the answer is long.
-    // One pixel more hides the line between two entries.
-    this.log.scrollTo({ top: entry.offsetTop - this.log.offsetTop + 1 });
+    this.log.scrollTo({ top: entry.offsetTop - this.log.offsetTop - 6 });
   }
 
   private ask(question: string) {
     this.asked.add(question);
     const found: Answer = findAnswer(question, answers) ?? noMatch;
-    const nodes: Node[] = [make('p', 'panel-asked', question), make('p', '', found.text)];
+    const said = make('div', 'panel-said');
+    said.append(make('p', '', found.text));
     if (found.links?.length) {
       const list = make('ul');
       for (const link of found.links) {
@@ -131,9 +133,9 @@ class Panel {
         if (link.text) item.append(` ${link.text}`);
         list.append(item);
       }
-      nodes.push(list);
+      said.append(list);
     }
-    this.write(...nodes);
+    this.write(make('p', 'panel-asked', question), said);
     this.el.classList.add('busy');
     this.offer();
     const seconds = Math.min(4.5, 0.9 + found.text.length / 45);

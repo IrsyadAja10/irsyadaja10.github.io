@@ -1,0 +1,288 @@
+---
+// The first screen: who he is, what he does, his portrait, and the five main
+// projects as a dock of app icons. character/head.ts brings the portrait to life.
+import { bust } from '../character/face';
+import { availability, profile } from '../data/profile';
+import { featured } from '../data/projects';
+import AppIcon from './AppIcon.astro';
+import Icon from './Icon.astro';
+import Words from './Words.astro';
+
+const name = profile.name.replace("'", '’');
+---
+
+<section class="hero in" aria-label="Introduction">
+  <div class="text front" data-solid>
+    <h1>{name} <span>{profile.headline}</span></h1>
+    <p class="lead"><Words text={profile.intro} /></p>
+    <p class="actions">
+      <a class="button solid" href="#work">See the work <Icon name="arrow" size={18} class="go" /></a>
+      <a class="button" href="#contact">Get in touch</a>
+    </p>
+    <p class="now">{availability}</p>
+  </div>
+
+  <div class="portrait" data-portrait>
+    <Fragment set:html={bust('p', [-130, 150, 2050, 2056], 'rig')} />
+    <p class="visually-hidden">
+      A drawn portrait of Justin: wavy black hair, dark blue glasses, a short dark moustache, a charcoal suit and a navy tie.
+    </p>
+    <button class="needs-js" type="button" data-ask>Ask me a{' '}<br />question</button>
+  </div>
+
+  <nav class="dock front" aria-label="Projects" data-solid>
+    <ul>
+      {
+        featured.map((p) => (
+          <li>
+            <a href={`#${p.id}`}>
+              <AppIcon id={p.id} size={60} />
+              <span>
+                <b>{p.name}</b> <small>{p.short}</small>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p>Each project has a small working copy further down, rebuilt for this page with sample data.</p>
+  </nav>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 12px;
+  }
+
+  .portrait {
+    --height: clamp(220px, 34vh, 330px);
+    order: -1;
+    position: relative;
+    /* In front of the small figure, should he fly past. */
+    z-index: 2;
+    height: var(--height);
+    border-radius: var(--round-stage);
+    background: linear-gradient(var(--sky-top), var(--sky));
+    overflow: clip;
+  }
+  .portrait > :global(svg) {
+    position: absolute;
+    bottom: 0;
+    /* A little to the left, so the speech bubble has room. */
+    left: 44%;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    aspect-ratio: 2050 / 2056;
+    transform: translateX(-50%);
+    overflow: hidden;
+    cursor: pointer;
+  }
+  /* The jacket is as dark as the night, so a thin light runs along its edge. */
+  :global(:root[data-theme='dark']) .portrait :global(.rim) {
+    stroke: #8d9fd6;
+    stroke-width: 1.5px;
+    vector-effect: non-scaling-stroke;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .portrait :global(.rim) {
+      stroke: #8d9fd6;
+      stroke-width: 1.5px;
+      vector-effect: non-scaling-stroke;
+    }
+  }
+
+  /* A speech bubble beside his mouth. */
+  .portrait button {
+    position: absolute;
+    left: min(44% + var(--height) * 0.31, 100% - 110px);
+    top: 41%;
+    padding: 10px 16px 11px;
+    border-radius: 20px 20px 20px 5px;
+    background: #fff;
+    color: #0f1219;
+    font-size: 0.9375rem;
+    font-weight: 560;
+    line-height: 1.25;
+    text-align: left;
+    box-shadow: 0 8px 24px -8px rgb(15 18 25 / 0.35);
+    transform-origin: 0 100%;
+    transition: transform 0.35s var(--ease);
+  }
+  .portrait button:active {
+    transform: scale(0.95);
+  }
+
+  .text {
+    padding-top: 26px;
+  }
+  h1 {
+    font-size: var(--size-display);
+    line-height: 1.02;
+    letter-spacing: -0.042em;
+  }
+  h1 span {
+    color: var(--soft);
+  }
+  .lead {
+    margin-top: 18px;
+    max-width: 34rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .now {
+    margin-top: 18px;
+    color: var(--soft);
+    font-size: var(--size-small);
+  }
+
+  .dock {
+    margin-top: 32px;
+    padding: 14px 8px 12px;
+    border-radius: var(--round-stage);
+    background: var(--well);
+  }
+  .dock ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .dock a {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    border-radius: 18px;
+    padding-block: 4px;
+    text-align: center;
+    text-decoration: none;
+  }
+  .dock :global(.app-icon) {
+    width: clamp(46px, 14vw, 60px);
+    height: auto;
+    aspect-ratio: 1;
+    transition: transform 0.35s var(--ease);
+  }
+  .dock a:active :global(.app-icon) {
+    transform: scale(0.92);
+  }
+  .dock b {
+    display: block;
+    font-size: clamp(0.75rem, 3.1vw, 0.875rem);
+    font-weight: 560;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .dock small {
+    display: none;
+  }
+  .dock p {
+    margin-top: 12px;
+    padding: 10px 8px 0;
+    border-top: 1px solid var(--line);
+    color: var(--soft);
+    font-size: var(--size-tiny);
+    line-height: 1.45;
+    text-align: center;
+    text-wrap: balance;
+  }
+  @media (hover: hover) {
+    .portrait button:hover {
+      transform: scale(1.04);
+    }
+    .dock a:hover :global(.app-icon) {
+      transform: translateY(-3px);
+    }
+  }
+
+  @media (min-width: 860px) {
+    .hero {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      column-gap: clamp(32px, 4vw, 56px);
+      padding-top: 22px;
+    }
+    .portrait {
+      --height: clamp(400px, 100vh - 290px, 560px);
+      order: 0;
+    }
+    .portrait > :global(svg) {
+      left: 45%;
+      width: 106%;
+      height: auto;
+    }
+    .portrait button {
+      left: auto;
+      right: 16px;
+      top: auto;
+      bottom: 16px;
+    }
+    .text {
+      align-self: center;
+      padding-block: 0 8px;
+    }
+    .lead {
+      margin-top: 26px;
+    }
+    .actions {
+      margin-top: 32px;
+    }
+    .now {
+      margin-top: 22px;
+    }
+    .dock {
+      grid-column: 1 / -1;
+      margin-top: 24px;
+      padding: 12px;
+    }
+    .dock p {
+      margin: 0;
+      padding: 8px;
+      border: 0;
+    }
+    .dock a {
+      grid-template-columns: auto minmax(0, 1fr);
+      justify-items: start;
+      align-items: center;
+      gap: 14px;
+      padding: 10px;
+      text-align: left;
+      transition: background-color var(--quick);
+    }
+    .dock b {
+      font-size: 1.0625rem;
+      font-weight: 600;
+    }
+    .dock small {
+      display: block;
+      margin-top: 3px;
+      color: var(--soft);
+      font-size: var(--size-tiny);
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+  }
+  /* Beside his mouth, when the picture is wide enough. */
+  @media (min-width: 1140px) {
+    .portrait button {
+      top: 47%;
+      bottom: auto;
+      font-size: 1rem;
+    }
+  }
+  /* Beside each other only when there is room for the words. */
+  @media (min-width: 860px) and (max-width: 1139px) {
+    .dock a {
+      grid-template-columns: 1fr;
+      align-content: start;
+    }
+  }
+  @media (min-width: 860px) and (hover: hover) {
+    .dock a:hover {
+      background: var(--card);
+    }
+  }
+</style>

@@ -1,64 +1,81 @@
+/* A chat. On a computer it sits in the corner, on a phone it is a sheet that comes
+   up from the bottom. */
 .panel {
   position: fixed;
   z-index: 60;
   right: 20px;
   bottom: 20px;
-  width: 392px;
-  max-height: min(780px, 100dvh - 84px);
+  width: 400px;
+  max-height: min(760px, 100dvh - 100px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 2px solid var(--ink);
-  border-radius: 6px;
-  background: var(--page);
+  border-radius: 28px;
+  background: light-dark(#fff, #15171c);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 32px 80px -20px var(--lift),
+    0 12px 30px -16px var(--lift);
   font-size: 1rem;
   line-height: 1.5;
+  animation: panel-in 0.45s var(--ease);
 }
 .panel[hidden] {
   display: none;
 }
+@keyframes panel-in {
+  from {
+    transform: translateY(28px) scale(0.97);
+    opacity: 0;
+  }
+}
 
-/* His portrait stands on a line here too. */
 .panel-top {
   display: flex;
-  align-items: flex-end;
-  gap: 14px;
-  height: 104px;
+  align-items: center;
+  gap: 12px;
   flex: none;
-  padding-inline: 14px 6px;
-  border-bottom: var(--bar) solid var(--edge);
-  background: var(--sky);
+  padding: 14px 12px 8px 16px;
 }
 .panel-top h2 {
   flex: 1;
-  padding-bottom: 14px;
-  font-size: 2.25rem;
-  line-height: 1;
-  letter-spacing: -0.015em;
+  font-size: 1.1875rem;
+  line-height: 1.25;
+}
+.panel-top h2 small {
+  display: block;
+  color: var(--soft);
+  font-size: var(--size-tiny);
+  font-weight: 400;
+  letter-spacing: 0;
 }
 .panel-top h2:focus-visible {
   outline: none;
 }
-.head {
+.head-face {
   display: block;
-  width: 96px;
-  height: 92px;
+  flex: none;
+  width: 48px;
+  height: 48px;
   overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(var(--sky-top), var(--sky));
 }
-.head .rig {
+.head-face .rig {
   display: block;
   width: 100%;
   height: 100%;
 }
 .panel-close {
-  align-self: flex-start;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
+  border-radius: 50%;
+  color: var(--soft);
+  transition:
+    background-color var(--quick),
+    color var(--quick);
 }
 
 .panel-log {
@@ -66,19 +83,47 @@
   min-height: 96px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 14px 16px 6px;
+  padding: 10px 16px 12px;
+  /* Older answers fade out under the title instead of being cut off. */
+  mask-image: linear-gradient(transparent, #000 12px);
 }
 .panel-log:focus-visible {
   outline-offset: -4px;
+  border-radius: 12px;
+}
+.panel-entry {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
 }
 .panel-entry + .panel-entry {
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--rule);
+  margin-top: 16px;
+}
+.panel-asked,
+.panel-said {
+  max-width: 90%;
+  padding: 10px 15px 11px;
+  border-radius: 20px;
 }
 .panel-asked {
-  font: 600 1.375rem/1.2 var(--serif);
-  margin-bottom: 4px;
+  justify-self: end;
+  border-bottom-right-radius: 6px;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.panel-said {
+  border-bottom-left-radius: 6px;
+  background: light-dark(#f4f5f7, #23262e);
+}
+.panel-entry:last-child .panel-said {
+  animation: panel-said 0.4s var(--ease);
+  transform-origin: 0 0;
+}
+@keyframes panel-said {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
 }
 .panel-log ul {
   margin-top: 6px;
@@ -88,7 +133,8 @@
   overflow-wrap: anywhere;
 }
 .panel-log a {
-  font-weight: 600;
+  font-weight: 560;
+  text-decoration-color: currentColor;
 }
 
 .panel-picks {
@@ -96,66 +142,69 @@
   flex-wrap: wrap;
   gap: 6px;
   flex: none;
-  padding: 10px 16px 4px;
-}
-/* The answer scrolls under this line. */
-.busy .panel-picks {
-  border-top: 1px solid var(--rule);
+  padding: 10px 16px 2px;
 }
 .panel-picks button {
-  min-height: 36px;
-  padding: 4px 11px 5px;
-  border: 2px solid var(--ink);
-  border-radius: 3px;
-  background: none;
-  font-weight: 600;
+  min-height: 40px;
+  padding: 6px 14px 7px;
+  border-radius: 99px;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  font-size: var(--size-small);
+  font-weight: 500;
   text-align: left;
+  transition:
+    background-color var(--quick),
+    transform 0.3s var(--ease);
 }
-.panel-picks button:hover {
-  background: var(--marker);
+.panel-picks button:active {
+  transform: scale(0.97);
 }
 
 .panel-form {
+  position: relative;
   flex: none;
-  padding: 10px 16px 0;
-}
-.panel-form label {
-  display: block;
-  font-weight: 600;
-}
-.panel-form div {
-  display: flex;
-  margin-top: 4px;
+  padding: 12px 16px 0;
 }
 .panel-form input {
-  flex: 1;
-  min-width: 0;
-  height: 48px;
-  padding: 0 12px;
-  border: 2px solid var(--ink);
-  border-right: 0;
-  border-radius: 3px 0 0 3px;
-  background: var(--page);
-  color: var(--ink);
-  font: inherit;
+  width: 100%;
+  height: 52px;
+  padding: 0 60px 1px 20px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px light-dark(#8b93a3, #6c7483);
+}
+.panel-form input::placeholder {
+  color: var(--soft);
+  opacity: 1;
 }
 .panel-form input:focus-visible {
-  outline-offset: -5px;
-  outline-width: 2px;
+  outline-offset: 0;
 }
-.panel-form .button {
-  border-radius: 0 3px 3px 0;
+.panel-form button {
+  position: absolute;
+  right: 22px;
+  top: 18px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-ink);
+  transition:
+    background-color var(--quick),
+    transform 0.3s var(--ease);
 }
-.panel-form .button:hover {
-  background: var(--page);
-  color: var(--ink);
+.panel-form button:active {
+  transform: scale(0.92);
 }
 
 .panel-note,
 .panel-tools {
   flex: none;
-  padding: 8px 16px 0;
-  font-size: 0.875rem;
+  padding: 10px 20px 0;
+  font-size: var(--size-tiny);
   line-height: 1.4;
   color: var(--soft);
 }
@@ -163,17 +212,28 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0 18px;
-  padding-block: 2px 8px;
+  padding-block: 0 8px;
 }
 .panel-tools button {
-  min-height: 32px;
-  padding: 0;
-  border: 0;
-  background: none;
+  min-height: 36px;
   color: var(--ink);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.24em;
+  font-weight: 500;
+}
+@media (hover: hover) {
+  .panel-close:hover {
+    background: var(--well);
+    color: var(--ink);
+  }
+  .panel-picks button:hover {
+    background: var(--well);
+  }
+  .panel-form button:hover {
+    background: var(--ink-hover);
+  }
+  .panel-tools button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.24em;
+  }
 }
 
 /* On short screens the answer needs the room more than the suggestions do. */
@@ -188,10 +248,15 @@
     right: 0;
     bottom: 0;
     width: auto;
-    max-height: 92dvh;
-    border-width: 2px 0 0;
-    border-radius: 0;
+    max-height: 88dvh;
+    border-radius: 28px 28px 0 0;
     padding-bottom: env(safe-area-inset-bottom);
+  }
+  @keyframes panel-in {
+    from {
+      transform: translateY(60%);
+      opacity: 0;
+    }
   }
 }
 @media (max-height: 560px) {
