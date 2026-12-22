@@ -211,19 +211,19 @@ const atmoxis = projectById('atmoxis');
       <p class="front lead" data-solid>{availability} Write to me, or look through the code first.</p>
       <ul class="ways front clear" data-solid>
         <li>
-          <span>LinkedIn</span>
+          <span>LinkedIn</span>{' '}
           <a href={contact.linkedin.url}>{contact.linkedin.label}</a>
         </li>
         {
           contact.email && (
             <li>
-              <span>Email</span>
+              <span>Email</span>{' '}
               <a href={`mailto:${contact.email}`}>{contact.email}</a>
             </li>
           )
         }
         <li>
-          <span>GitHub</span>
+          <span>GitHub</span>{' '}
           <a href={contact.github.url}>{contact.github.label}</a>
         </li>
       </ul>

@@ -16,7 +16,7 @@ const [first, ...last] = profile.name.replace("'", '’').split(' ');
       <div class="portrait" data-portrait>
         <Fragment set:html={bust('p', [-130, 150, 2050, 2056], 'rig')} />
         <p class="visually-hidden">
-          A drawn portrait of Justin: wavy black hair, dark blue glasses, a thin moustache, a charcoal suit and a navy tie.
+          A drawn portrait of Justin: wavy black hair, dark blue glasses, a short dark moustache, a charcoal suit and a navy tie.
         </p>
         <button class="needs-js" type="button" data-ask>Ask me a&nbsp;question</button>
       </div>
@@ -36,7 +36,7 @@ const [first, ...last] = profile.name.replace("'", '’').split(' ');
           featured.map((p) => (
             <li>
               <a href={`#${p.id}`}>
-                <b>{p.name}</b>
+                <b>{p.name}</b>{' '}
                 <span>{p.short}</span>
               </a>
             </li>
