@@ -1,5 +1,5 @@
-// Facts about Justin. They come from the CV, apart from the email address and
-// `lookingFor`, which he gave for this site.
+// The facts on this site. They come from the CV, apart from the email address and
+// `lookingFor`, which are only here.
 // Edit this file to change the introduction, contact links, jobs or studies.
 
 export const profile = {

@@ -40,6 +40,7 @@ const cases: [question: string, expected: RegExp][] = [
   ['what is your phone number', /off the site/],
   ['how old are you', /off the site/],
   ['what salary do you expect', /won’t guess/],
+  ['who are you', /^I’m Justin D’Costa/],
   ['are you a bot?', /written in advance/],
   ['do a trick', /Watch this/],
   ['bonjour', /Hello/],

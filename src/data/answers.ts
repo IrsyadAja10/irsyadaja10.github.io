@@ -52,7 +52,7 @@ export const suggestions = [
   'How is this site made?',
 ];
 
-export const greeting = 'Hi, I’m a drawing of Justin. Pick a question, or type your own.';
+export const greeting = 'Hi, I’m Justin D’Costa. Pick a question, or type your own.';
 
 /** When nothing matches: say so, and point to a person. */
 export const noMatch: Answer = {
@@ -182,11 +182,16 @@ const topics: Answer[] = [
   },
   {
     words: ['this site', 'this website', 'this page', 'site made', 'website made', 'built this', 'made this', 'astro', 'ce site'],
-    text: 'With Astro, TypeScript and plain CSS. It is a set of static pages. I am an SVG drawing moved by a small script that loads after the page.',
+    text: 'With Astro, TypeScript and plain CSS. It is a set of static pages. The portrait and the walking figure are SVG, moved by a small script that loads after the page.',
   },
   {
-    words: ['who are you', 'are you real', 'are you justin', 'are you a bot', 'are you ai', 'are you an ai', 'chatbot', 'bot', 'robot', 'your name', 'yourself', 'about you', 'qui es tu'],
-    text: `${profile.intro} The answers here were written in advance, and your question picks one.`,
+    words: ['who are you', 'are you justin', 'your name', 'yourself', 'about you', 'qui es tu'],
+    text: `I’m Justin D’Costa. ${profile.intro}`,
+  },
+  {
+    words: ['are you real', 'are you a bot', 'are you ai', 'are you an ai', 'chatbot', 'bot', 'robot', 'live chat'],
+    text: 'This is not a live chat. The answers were written in advance, and your question picks one. To talk to me in person, write to me.',
+    links: reachMe,
   },
   {
     words: ['phone', 'phone number', 'number', 'telephone', 'whatsapp', 'call you', 'address', 'age', 'how old', 'old are you', 'birthday', 'date of birth', 'nationality', 'married', 'religion', 'girlfriend'],

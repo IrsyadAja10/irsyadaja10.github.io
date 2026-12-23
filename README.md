@@ -87,8 +87,12 @@ src/
   demos/        the five working copies, as they behave
   styles/       colours, sizes and the few shared classes
   character/    the character, loaded after the page
-    face.ts       the drawing of the head and shoulders
-    rig.ts        the drawing of the walking body
+    shapes-large.ts  hair and skin of the portrait, as outlines
+    shapes-small.ts  the same, plainer, for the walking figure and the chat
+    face.ts       the head: eyes, mouth, glasses, and how the layers stack
+    suit.ts       shirt, tie and blue jacket of the portrait
+    rig.ts        the walking body
+    line.ts       smooth outlines and brush strokes
     pose.ts       turns a list of numbers into a pose
     acting.ts     what each state and gesture looks like
     head.ts       the portrait on the first screen and the small head in the panel

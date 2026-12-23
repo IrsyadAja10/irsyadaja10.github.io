@@ -3,6 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
+  "author": "Justin D'Costa",
   "engines": {
     "node": ">=22.12.0"
   },
