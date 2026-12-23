@@ -113,8 +113,8 @@
   --accent: light-dark(#1f52d3, #92b6ff);
   --on-ink: light-dark(#ffffff, #0b0c0f);
   --ink-hover: light-dark(#2d323e, #d5d9e2);
-  --sky-top: light-dark(#d6e7fa, #1b2a50);
-  --sky: light-dark(#abcdf2, #263a6e);
+  --sky-top: light-dark(#d6e7fa, #2b3d66);
+  --sky: light-dark(#abcdf2, #7494c6);
   --select: light-dark(rgb(31 82 211 / 0.2), rgb(146 182 255 / 0.35));
   --shadow-card: light-dark(0 1px 2px rgb(15 18 25 / 0.05), 0 1px 2px rgb(0 0 0 / 0.3));
   --lift: light-dark(rgb(15 18 25 / 0.14), rgb(0 0 0 / 0.6));
@@ -131,13 +131,13 @@
 }
 @media (min-width: 720px) {
   :root {
-    --figure: 144px;
+    --figure: 152px;
     --lane: calc(var(--figure) + 8px);
   }
 }
 @media (min-width: 1100px) {
   :root {
-    --figure: 160px;
+    --figure: 168px;
   }
 }
 

@@ -40,15 +40,15 @@
   overflow: visible;
 }
 
-/* His hair and suit are as dark as the night page. A thin light edge, as from a
-   lamp behind him, keeps the outline readable. */
+/* His hair is as dark as the night page. A faint light behind him keeps the outline
+   readable. */
 .character.night .rig,
 :root[data-theme='dark'] .figure .rig {
-  filter: drop-shadow(0.6px 0.4px 0 #9fadde) drop-shadow(-0.6px -0.4px 0 #9fadde);
+  filter: drop-shadow(0 0 0.8px #9db0ea);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .figure .rig {
-    filter: drop-shadow(0.6px 0.4px 0 #9fadde) drop-shadow(-0.6px -0.4px 0 #9fadde);
+    filter: drop-shadow(0 0 0.8px #9db0ea);
   }
 }
 

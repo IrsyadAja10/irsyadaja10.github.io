@@ -513,7 +513,11 @@ const [account, host] = contact.email.split('@');
     z-index: 2;
     padding: 26px 20px 22px;
     border-radius: var(--round-stage);
-    background: linear-gradient(var(--sky-top), var(--sky));
+    /* The sky of the portrait, but deeper at night, because light text stands on it. */
+    background: linear-gradient(
+      light-dark(var(--sky-top), #1b2a50),
+      light-dark(var(--sky), #263a6e)
+    );
   }
   .label {
     font-weight: 500;

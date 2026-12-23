@@ -5,12 +5,13 @@
 import { looking, talking } from './acting.ts';
 import { bust } from './face.ts';
 import { apply, partsOf, rest, type Parts, type Pose } from './pose.ts';
+import { small } from './shapes-small.ts';
 
 let count = 0;
 
 export class Head {
   readonly el: HTMLElement;
-  private readonly parts: Parts;
+  protected readonly parts: Parts;
   private readonly calm = matchMedia('(prefers-reduced-motion: reduce)');
   private pose: Pose = { ...rest };
   private look = { x: 0, y: 0 };
@@ -29,7 +30,7 @@ export class Head {
       this.el = document.createElement('span');
       this.el.className = 'head-face';
       this.el.setAttribute('aria-hidden', 'true');
-      this.el.innerHTML = bust(`h${count++}`, [213, 160, 1440, 1440]);
+      this.el.innerHTML = bust(`h${count++}`, [120, 165, 1640, 1640], { ...small, melt: 9 });
     }
     this.parts = partsOf(this.el);
     apply(this.parts, this.pose);
@@ -118,11 +119,11 @@ export class Portrait extends Head {
 
   private follow(e: PointerEvent) {
     if (!this.visible) return;
-    const r = this.el.getBoundingClientRect();
-    // From a point between the eyes.
-    const dx = e.clientX - (r.left + r.width * 0.52);
-    const dy = e.clientY - (r.top + r.width * 0.37);
-    const d = Math.hypot(dx, dy) + r.width * 0.35;
+    // From a point between the eyes, which is the middle of the glasses.
+    const r = this.parts.glasses!.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    const d = Math.hypot(dx, dy) + r.width * 0.85;
     this.lookAt(dx / d, dy / d);
   }
 

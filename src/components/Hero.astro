@@ -2,6 +2,7 @@
 // The first screen: who he is, what he does, his portrait, and the five main
 // projects as a dock of app icons. character/head.ts brings the portrait to life.
 import { bust } from '../character/face';
+import { large } from '../character/shapes-large';
 import { availability, profile } from '../data/profile';
 import { featured } from '../data/projects';
 import AppIcon from './AppIcon.astro';
@@ -23,9 +24,9 @@ const name = profile.name.replace("'", '’');
   </div>
 
   <div class="portrait" data-portrait>
-    <Fragment set:html={bust('p', [-130, 150, 2050, 2056], 'rig')} />
+    <Fragment set:html={bust('p', [-130, 150, 2050, 2056], large)} />
     <p class="visually-hidden">
-      A drawn portrait of Justin: wavy black hair, dark blue glasses, a short dark moustache, a charcoal suit and a navy tie.
+      Portrait of Justin D’Costa: wavy black hair, slim navy glasses, a dark moustache, a blue suit and a navy tie.
     </p>
     <button class="needs-js" type="button" data-ask>Ask me a{' '}<br />question</button>
   </div>
@@ -80,7 +81,7 @@ const name = profile.name.replace("'", '’');
     overflow: hidden;
     cursor: pointer;
   }
-  /* The jacket is as dark as the night, so a thin light runs along its edge. */
+  /* At night a thin light runs along the edge of the jacket. */
   :global(:root[data-theme='dark']) .portrait :global(.rim) {
     stroke: #8d9fd6;
     stroke-width: 1.5px;
@@ -209,10 +210,11 @@ const name = profile.name.replace("'", '’');
       --height: clamp(400px, 100vh - 290px, 560px);
       order: 0;
     }
+    /* As wide as the picture, or as high as it on a low screen, so the hair stays in view. */
     .portrait > :global(svg) {
-      left: 45%;
-      width: 106%;
-      height: auto;
+      left: 47%;
+      width: 114%;
+      aspect-ratio: auto;
     }
     .portrait button {
       left: auto;

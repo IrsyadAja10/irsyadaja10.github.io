@@ -80,7 +80,7 @@ export function flying(t: number, push: number, sink: number): Look {
     headTilt: -push * 14,
     lookX: push,
     lookY: sink * 0.8,
-    smile: 9,
+    smile: 14,
     mouthO: Math.abs(push) > 0.5 || sink < -0.4 ? 5 : 0,
     brows: 0.4,
   };
@@ -131,7 +131,7 @@ export function falling(t: number): Look {
 export const talking = (t: number): Look => ({
   mouthO: Math.max(0, 5.5 + 5 * Math.sin(t * 17) + 3.5 * Math.sin(t * 11.3)),
   mouthW: 17 + 4 * Math.sin(t * 9),
-  smile: 6,
+  smile: 10,
   brows: 0.25 + 0.25 * Math.sin(t * 3.1),
   headTilt: 3 * Math.sin(t * 2.1),
 });
@@ -147,25 +147,25 @@ export function explaining(t: number): Look {
 // ----------------------------------------------------------------- gestures
 
 export function wave(): Beat[] {
-  const up = { armR: -128, foreR: -18, headTilt: 4, smile: 9, brows: 0.35 };
+  const up = { armR: -128, foreR: -18, headTilt: 4, smile: 16, brows: 0.35 };
   const out = { ...up, foreR: -52 };
   return [[0.28, up], [0.17, out], [0.17, up], [0.17, out], [0.17, up], [0.17, out], [0.25, up]];
 }
 
 export function fixTie(): Beat[] {
-  const tie = reach('L', 156, 236);
+  const tie = reach('L', 156, 208);
   return [
     [0.35, { ...tie, headNod: 3, lookY: 0.6 }],
-    [0.18, { ...reach('L', 162, 230), headNod: 3, lookY: 0.6 }],
+    [0.18, { ...reach('L', 161, 202), headNod: 3, lookY: 0.6 }],
     [0.18, { ...tie, headNod: 1 }],
   ];
 }
 
 export function fixGlasses(): Beat[] {
-  const near = { ...reach('R', 222, 120), headTilt: -2 };
+  const near = { ...reach('R', 216, 96), headTilt: -2 };
   return [
     [0.4, near],
-    [0.2, { ...reach('R', 221, 113), headNod: -2, brows: 0.3, lids: 0.35 }],
+    [0.2, { ...reach('R', 214, 88), headNod: -2, brows: 0.3, lids: 0.35 }],
     [0.2, near],
   ];
 }
@@ -178,7 +178,7 @@ export function recover(): Beat[] {
     [0.16, { ...low, lids: 1, turn: 0.4 }],
     [0.16, { ...low, lids: 0.6, turn: -0.4 }],
     [0.16, { ...low, lids: 0.3, turn: 0.3 }],
-    [0.25, { smile: 6 }],
+    [0.25, { smile: 12 }],
     ...fixTie(),
   ];
 }

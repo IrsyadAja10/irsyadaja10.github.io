@@ -32,7 +32,7 @@ interface Options {
 const REMARKS = ['Whoa!', 'Hey, I was standing there.', 'Mind the suit!', 'Put me down gently.'];
 const RAD = Math.PI / 180;
 /** Height of the collar, where he is picked up, in drawing units. */
-const COLLAR = 205;
+const COLLAR = 180;
 /** The point the figure turns around, as in pose.ts. */
 const PIVOT = 290;
 
@@ -104,7 +104,7 @@ export class Character {
     this.mover.className = 'character';
     this.body.type = 'button';
     this.body.className = 'figure';
-    this.body.setAttribute('aria-label', 'Drawing of Justin. Press to ask a question.');
+    this.body.setAttribute('aria-label', 'Justin D’Costa. Press to ask a question.');
     this.body.innerHTML = figure('c');
     this.bubble.className = 'bubble';
     this.bubble.setAttribute('aria-hidden', 'true');
@@ -463,9 +463,8 @@ export class Character {
     if (this.clock > this.nextPuff) {
       this.nextPuff = this.clock + 0.035;
       const a = this.pose.tilt * RAD;
-      for (const side of [58, 262]) {
-        const u = side - 160;
-        const v = 350 - PIVOT;
+      for (const u of [-RIG.tankX, RIG.tankX]) {
+        const v = RIG.nozzle + 24 - PIVOT;
         this.smoke.emit(
           this.x + (u * Math.cos(a) - v * Math.sin(a)) * this.k,
           this.y + (PIVOT - RIG.sole + u * Math.sin(a) + v * Math.cos(a)) * this.k,

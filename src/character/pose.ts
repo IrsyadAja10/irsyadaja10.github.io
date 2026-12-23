@@ -1,7 +1,7 @@
 // A pose is a flat list of numbers. States write target poses, the loop eases
 // towards them, and `apply` moves the parts of the drawing. Angles are degrees.
 
-import { eyelid, FACE, lips, MOUTH } from './face.ts';
+import { eyelid, lips, MOUTH } from './face.ts';
 import { RIG } from './rig.ts';
 
 export interface Pose {
@@ -53,9 +53,9 @@ export const rest: Pose = {
   lids: 0,
   eyes: 1,
   brows: 0,
-  mouthW: 20,
+  mouthW: 21,
   mouthO: 0,
-  smile: 4.5,
+  smile: 12,
   armL: 9,
   foreL: -10,
   armR: -9,
@@ -74,9 +74,9 @@ export const rest: Pose = {
 export function reach(side: 'L' | 'R', x: number, y: number): Partial<Pose> {
   const out = side === 'L' ? 1 : -1;
   const upper = RIG.upperArm;
-  const lower = 68;
-  const dx = x - (160 - 67 * out);
-  const dy = y - 234;
+  const lower = RIG.foreArm;
+  const dx = x - (160 - RIG.shoulderX * out);
+  const dy = y - RIG.shoulder;
   const d = Math.min(Math.hypot(dx, dy), upper + lower - 1);
   const deg = 180 / Math.PI;
   const shoulder = Math.acos((upper ** 2 + d ** 2 - lower ** 2) / (2 * upper * d));
@@ -108,9 +108,6 @@ function set(parts: Parts, name: string, transform: string) {
 const rot = (a: number, x = 0, y = 0) => `rotate(${n(a)} ${x} ${y})`;
 const move = (x: number, y: number) => `translate(${n(x)} ${n(y)})`;
 
-/** Drawing units to the photo pixels that face.ts is drawn in. */
-const px = (units: number) => units / FACE.scale;
-
 /** Sets a path or any other attribute, but only when it changed. */
 function put(parts: Parts, name: string, value: string, attribute = 'd') {
   const el = parts[name];
@@ -118,9 +115,12 @@ function put(parts: Parts, name: string, value: string, attribute = 'd') {
 }
 
 function mouth(parts: Parts, p: Pose) {
-  const m = lips(p.mouthW * 7, Math.max(0, p.mouthO) * 6, p.smile * 2.9);
+  const m = lips(p.mouthW * 7.5, Math.max(0, p.mouthO) * 6, p.smile * 3);
   for (const name of ['lipTop', 'lipLow', 'lipLine', 'mouthIn', 'teeth'] as const) put(parts, name, m[name]);
-  set(parts, 'lipGlow', `${move(0, m.glow)} scale(${n(Math.min(1, p.mouthW / rest.mouthW))} 1)`);
+  // The light on the lower lip and the shade under it go down with the lip.
+  const under = `${move(0, m.drop)} scale(${n(Math.min(1, p.mouthW / rest.mouthW))} 1)`;
+  set(parts, 'lipGlow', under);
+  set(parts, 'chin', under);
 }
 
 export function apply(parts: Parts, p: Pose) {
@@ -134,20 +134,25 @@ export function apply(parts: Parts, p: Pose) {
   );
   set(parts, 'upper', rot(p.lean, 160, RIG.hip));
 
-  // Head. The face slides across the head to suggest a turn.
-  set(parts, 'head', `${rot(p.headTilt, 160, 188)} ${move(t * 5, p.headNod)}`);
-  const nod = px(p.headNod * 0.8);
-  set(parts, 'hairBack', move(px(-t * 5), 0));
-  set(parts, 'ears', move(px(-t * 6), 0));
-  set(parts, 'features', move(px(t * 11), nod));
-  set(parts, 'glasses', move(px(t * 12), nod));
+  // Head. The face slides across the head to suggest a turn, and gets a little narrower.
+  // These distances are photo pixels, like everything in face.ts.
+  set(parts, 'head', `${rot(p.headTilt, 160, 166)} ${move(t * 4, p.headNod)}`);
+  const nod = p.headNod * 5;
+  const narrow = 1 - Math.abs(t) * 0.09;
+  const slide = (by: number, x = 0, y = 0) => `${move(t * by + x + MOUTH[0] * (1 - narrow), nod + y)} scale(${n(narrow)} 1)`;
+  set(parts, 'hairBack', move(-t * 30, 0));
+  set(parts, 'ears', move(-t * 36, 0));
+  set(parts, 'curls', move(-t * 24, 0));
+  set(parts, 'skin', slide(62));
+  set(parts, 'features', slide(66));
+  set(parts, 'glasses', slide(70));
   // The frames cast a soft shadow on the cheeks.
-  set(parts, 'shade', move(px(t * 12) - 6, nod + 15));
-  set(parts, 'hairFront', move(px(t * 4), 0));
-  set(parts, 'nose', move(px(t * 4), 0));
+  set(parts, 'shade', slide(70, -5, 14));
+  set(parts, 'hairFront', move(t * 22, 0));
+  set(parts, 'fringe', move(t * 22, 0));
   // The moustache draws in with the mouth, so that it never reaches far past the lips.
   const width = 0.72 + 0.28 * Math.min(1, p.mouthW / rest.mouthW);
-  set(parts, 'moustache', `${move(px(t * 0.6) + MOUTH[0] * (1 - width), -p.mouthO)} scale(${n(width)} 1)`);
+  set(parts, 'moustache', `${move(t * 4 + MOUTH[0] * (1 - width), -p.mouthO)} scale(${n(width)} 1)`);
 
   for (const s of ['L', 'R'] as const) {
     const wide = 1 + (p.eyes - 1) * 0.2;
@@ -176,7 +181,7 @@ export function apply(parts: Parts, p: Pose) {
     }
   }
 
-  set(parts, 'chest', move(t * 9, 0));
+  set(parts, 'chest', move(t * 8, 0));
   set(parts, 'neck', move(t * 3, 0));
   set(parts, 'armL', rot(p.armL));
   set(parts, 'foreL', `${move(0, RIG.upperArm)} ${rot(p.foreL)}`);
@@ -184,8 +189,8 @@ export function apply(parts: Parts, p: Pose) {
   set(parts, 'foreR', `${move(0, RIG.upperArm)} ${rot(p.foreR)}`);
 
   // Legs come together a little when the figure turns sideways.
-  set(parts, 'hipL', move(139 + Math.abs(t) * 8, RIG.hip));
-  set(parts, 'hipR', move(181 - Math.abs(t) * 8, RIG.hip));
+  set(parts, 'hipL', move(160 - RIG.hipX + Math.abs(t) * 7, RIG.hip));
+  set(parts, 'hipR', move(160 + RIG.hipX - Math.abs(t) * 7, RIG.hip));
   set(parts, 'legL', rot(p.legL));
   set(parts, 'shinL', `${move(0, RIG.thigh)} ${rot(p.shinL)}`);
   set(parts, 'legR', rot(p.legR));
@@ -204,7 +209,7 @@ export function apply(parts: Parts, p: Pose) {
     jet.style.display = p.jet < 0.03 ? 'none' : '';
     set(parts, 'tankL', move((1 - p.jet) * 50, 0));
     set(parts, 'tankR', move((p.jet - 1) * 50, 0));
-    set(parts, 'flameL', `${move(58, 330)} scale(${n(0.6 + p.flame * 0.4)} ${n(Math.max(0, p.flame))})`);
-    set(parts, 'flameR', `${move(262, 330)} scale(${n(0.6 + p.flame * 0.4)} ${n(Math.max(0, p.flame))})`);
+    set(parts, 'flameL', `${move(160 - RIG.tankX, RIG.nozzle)} scale(${n(0.6 + p.flame * 0.4)} ${n(Math.max(0, p.flame))})`);
+    set(parts, 'flameR', `${move(160 + RIG.tankX, RIG.nozzle)} scale(${n(0.6 + p.flame * 0.4)} ${n(Math.max(0, p.flame))})`);
   }
 }
